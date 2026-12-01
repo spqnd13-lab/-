@@ -1,5 +1,67 @@
 const INITIAL_PROPERTY_DATA = [
   {
+    "id": "P-YSJ-45",
+    "regionCity": "인천시",
+    "regionGu": "연수구",
+    "regionDong": "송도동",
+    "type": "오피스텔",
+    "tradeType": "월세",
+    "title": "송도 AIT센터 102동 22층 (오피스텔)",
+    "address": "인천광역시 연수구 송도과학로 80 (송도 AIT센터, 송도동 172-6)",
+    "dongHo": "102동 2201호",
+    "deposit": 1000,
+    "monthlyRent": 85,
+    "maintenanceFee": 8,
+    "area": "전용 8.8평 (29.2㎡) / 공급 21.5평 (71.12㎡) — 세움터 전유부 기준",
+    "floor": "22층 / 지하 2층~지상 27층",
+    "roomCount": "원룸 (오픈형) / 화장실 1",
+    "features": "송도 AIT센터 102동 22층 오피스텔, 보증금 1,000만원 / 월세 85만원(부가세 별도), 2027년 2월 19일 만기 후 신규 세입자 입주 가능, 건조기 포함, 중앙냉난방",
+    "publicMemo": "송도동 172-6 송도 AIT센터 102동 22층 오피스텔. 보증금 1,000만원 / 월세 85만원(부가세 별도). 전용 29.2㎡(8.8평), 공급 71.12㎡(21.5평, 주차장·공용 포함), 22층/지하 2층~지상 27층, 2024년 2월 사용승인. 임대차 만기는 2027년 2월 19일이며 만기 후 새 세입자 입주가 가능합니다.\n\nAIT센터 오피스텔은 전 호실에 건조기가 기본 설치되어 있고, 건물은 중앙냉난방·열병합 방식이며 주차는 299대(세대당 1.04대) 가능합니다. 연세대 국제캠퍼스·글로벌캠퍼스와 트리플스트리트 상권이 가까운 역세권 입지로 대학생·직장인 수요가 꾸준한 단지입니다.\n\n금융권 협업 원스톱 중개서비스, 연중무휴 상담 가능(송도지역 제외).\n\n송 현 아  공 인 중 개 사 사 무 소\n허위광고 없는 현장광고·카드결제 가능\n상호 송현아부동산공인중개사사무소 / 대표 유수정 / 등록번호 28185-2024-00070 / 인천광역시 연수구 송도과학로80 송도AIT센터 상가141호 / 010-9125-2285",
+    "contacts": {
+      "clientName": "",
+      "clientPhone": "",
+      "ownerName": "",
+      "ownerPhone": "",
+      "privateMemo": ""
+    },
+    "status": "진행중",
+    "createdById": "user_admin",
+    "createdByName": "유수정 (대표자)",
+    "createdAt": "2026-12-01",
+    "photos": [
+      "images/real_ait_1.jpg",
+      "images/real_ait_2.jpg",
+      "images/real_ait_3.jpg",
+      "images/real_ait_4.jpg"
+    ],
+    "schedules": {
+      "meeting": {
+        "date": "",
+        "memo": ""
+      },
+      "contract": {
+        "date": "",
+        "memo": ""
+      },
+      "signing": {
+        "date": "",
+        "memo": ""
+      },
+      "balance": {
+        "date": "",
+        "memo": ""
+      },
+      "expiry": {
+        "date": "2027-02-19",
+        "memo": "AIT 102동 2201호 임대차 만기 — 만기 후 신규 세입자 입주 가능"
+      },
+      "reminder": {
+        "date": "",
+        "memo": ""
+      }
+    }
+  },
+  {
     "id": "P-YSJ-44",
     "regionCity": "인천시",
     "regionGu": "연수구",
