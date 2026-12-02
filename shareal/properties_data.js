@@ -16549,7 +16549,7 @@ const INITIAL_PROPERTY_DATA = [
     "dongHo": "301호",
     "deposit": 9200,
     "monthlyRent": 0,
-    "maintenanceFee": 5,
+    "maintenanceFee": 2,
     "area": "전용 11평",
     "floor": "3층",
     "roomCount": "방2 / 화1",
