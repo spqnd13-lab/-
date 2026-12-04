@@ -1,10 +1,10 @@
-"""수정이(HeyGen, 검은 배경) + 전체화면 영상 → 코너에 배경 없는 수정이를 얹은 9:16.
+"""수정이(HeyGen, 검은 배경) + 전체화면 영상 → 왼쪽 아래에 배경 없는 수정이를 얹은 9:16.
 배경 = 화면 가장자리에서 이어진 완전 검정(0~10) 영역만. 검은 블라우스는 배경과 떨어져 있어 남음.
 usage: python3 avatar_key.py <film.mp4 1080x1920> <avatar.mp4> <mix.wav> <out.mp4> [x y scale]
 """
 import sys, subprocess, numpy as np, cv2
 film, av, mix, out = sys.argv[1:5]
-X, Y, SC = (int(sys.argv[5]), int(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) > 7 else (486, 500, .55)
+X, Y, SC = (int(sys.argv[5]), int(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) > 7 else (0, 1161, .55)  # 왼쪽 아래, 바닥에 붙임
 CX0, CY0, CX1, CY1 = 0, 120, 1080, 1500  # 원본에서 쓸 범위: 머리~가슴선
 W, H = 1080, 1920
 rd = lambda p, w, h, extra=[]: subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, *extra, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
@@ -13,7 +13,12 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                         '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 cw, ch = int((CX1 - CX0) * SC), int((CY1 - CY0) * SC)
-fade = (np.clip((ch - np.arange(ch)) / (ch * .14), 0, 1)[:, None] * np.clip(np.arange(cw) / (cw * .12), 0, 1)[None, :]).astype(np.float32)  # 아래·왼쪽 잘린 곳은 부드럽게
+# 화면 안쪽으로 잘린 변만 부드럽게(화면 끝에 붙은 변은 그대로 잘림)
+fy = np.clip((ch - np.arange(ch)) / (ch * .14), 0, 1) if Y + ch < H else np.ones(ch)
+fx = np.ones(cw)
+if X > 0: fx = fx * np.clip(np.arange(cw) / (cw * .12), 0, 1)
+if X + cw < W: fx = fx * np.clip((cw - np.arange(cw)) / (cw * .12), 0, 1)
+fade = (fy[:, None] * fx[None, :]).astype(np.float32)
 last = None; n = 0
 while True:
     fb = fa.stdout.read(W * H * 3)

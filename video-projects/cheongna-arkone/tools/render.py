@@ -371,7 +371,9 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
         for sc in tl.get('scrims', []):  # 글자 뒤 어둡게(가독성)
             if sc['t0'] <= t <= sc['t1']:
                 a = ss((t - sc['t0']) / .6) * ss((sc['t1'] - t) / .6) * sc.get('a', .45)
-                y0, y1 = int(sc['y0'] * scale), int(sc['y1'] * scale); prof = np.sin(np.linspace(0, np.pi, y1 - y0))[:, None, None]
+                y0, y1 = int(sc['y0'] * scale), int(sc['y1'] * scale)
+                ramp = np.linspace(0, 1, y1 - y0) ** 1.6  # edge: 화면 끝에서 서서히(띠처럼 보이지 않게)
+                prof = {'top': ramp[::-1], 'bottom': ramp}.get(sc.get('edge'), np.sin(np.linspace(0, np.pi, y1 - y0)))[:, None, None]
                 f[y0:y1] = (f[y0:y1] * (1 - prof * a)).astype(np.uint8)
         for c in tl.get('captions', []):
             if c['t0'] - .01 <= t <= c['t1']:
