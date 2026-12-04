@@ -169,6 +169,17 @@ def vignette(W, H, amt):
     return (1 - amt * (((xx / W - .5) ** 2 + (yy / H - .5) ** 2 * .7) * 2.2))[..., None]
 
 
+@functools.lru_cache(4)
+def sky_fg(path):
+    """파란 하늘 위로 솟은 건물 = 1 (글자를 건물 뒤로 보낼 때). 위에서부터 하늘이 끝나는 곳 아래를 모두 앞층으로."""
+    im = cv2.GaussianBlur(cv2.imread(path), (0, 0), 2).astype(np.int16); b, g, r = im[..., 0], im[..., 1], im[..., 2]
+    sky = (b > r + 35) & (b > 140) & (np.abs(cv2.Laplacian(im.mean(-1).astype(np.float32), cv2.CV_32F)) < 6)
+    sky = cv2.morphologyEx(sky.astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    h = sky.shape[0]; first = np.where((sky == 0).any(0), (sky == 0).argmax(0), h)
+    fg = (np.arange(h)[:, None] >= first[None, :]).astype(np.float32)
+    return cv2.GaussianBlur(fg, (0, 0), 1.2)
+
+
 @functools.lru_cache(8)
 def parallax_plates(path):
     """조감도를 하늘(먼 층)과 건물·땅(가까운 층)으로 나눔. 하늘 = 위쪽에서 이어진 파란 영역, 건물 속 빈틈은 세로로 메움."""
@@ -226,6 +237,8 @@ def grade(f, g, W, H, t):
     if g.get('halation', 0):  # 밝은 곳 둘레 붉은 번짐(필름 느낌)
         hal = cv2.GaussianBlur(np.clip(small.mean(-1) - .7, 0, 1), (0, 0), 3)
         x = x + cv2.resize(hal, (W, H))[..., None] * np.array([.05, .18, .55], np.float32) * g['halation']
+    if 'sat' in g: lum = x.mean(-1, keepdims=True); x = lum + (x - lum) * g['sat']  # 채도 낮춤(필름 톤)
+    if g.get('crush'): x = np.clip((x - g['crush']) / (1 - g['crush']), 0, None)  # 검정을 0으로 눌러 진하게
     x = x * vignette(W, H, g.get('vignette', .32))
     rng = np.random.default_rng(int(t * 1000))
     x = x + rng.normal(0, g.get('grain', .012), (H // 2, W // 2, 1)).astype(np.float32).repeat(2, 0).repeat(2, 1)
@@ -253,13 +266,17 @@ class Text:
         'big': ('Bold', 84, 2, (247, 242, 232), None), 'tag': ('SemiBold', 34, 1, (255, 255, 255), ((18, 37, 64), .78)),
         'subt': ('SemiBold', 46, 0, (255, 255, 255), ((14, 30, 52), .74)), 'cta': ('SemiBold', 42, 3, (14, 30, 52), ((232, 197, 120), .96)),
         'chip': ('SemiBold', 30, 1, (232, 197, 120), ((14, 30, 52), .70)),
+        # 필름형(명조): 헤드라인 · 금색 숫자 · 자간 넓은 영문 라벨 (fonts/NotoSerifKR-*.otf)
+        'shead': ('Serif-SemiBold', 96, 0, (250, 247, 240), None), 'snum': ('Serif-SemiBold', 120, 0, (201, 169, 106), None),
+        'label': ('Medium', 30, 10, (205, 205, 205), None),
     }
 
     def __init__(s, root, W):
         s.root, s.W, s.cache = root, W, {}
 
     def font(s, w, size):
-        return ImageFont.truetype(os.path.join(s.root, 'fonts', f'Pretendard-{w}.otf'), size)
+        fam = f'NotoSerifKR-{w[6:]}' if w.startswith('Serif-') else f'Pretendard-{w}'
+        return ImageFont.truetype(os.path.join(s.root, 'fonts', fam + '.otf'), size)
 
     def layer(s, text, style):
         key = (text, json.dumps(style, sort_keys=True))
@@ -319,7 +336,7 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
             p = os.path.join(root, sh['src']); srcs[k] = Src(p, {'image': 'image', 'pano': 'image'}.get(sh['type'], sh['type']))
         return srcs[k]
 
-    fl = tl.get('float', 0)
+    fl = tl.get('float', 0); fgm = {}
 
     def drift(c, sh, t):  # 드론이 떠 있는 듯한 미세한 흔들림·기울기
         a = fl * sh.get('float', 1)
@@ -345,6 +362,8 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
                       'zoom': c0['zoom'] * (c['zoom'] / c0['zoom']) ** (1 - p)}
                 bg, _ = cam_crop(sky, cb, W, H); mm, _ = cam_crop(m, c, W, H)
                 f = (bg * (1 - mm[..., None]) + f * mm[..., None]).astype(np.uint8)
+            if sh.get('fg_mask') and sh['type'] == 'image':  # 글자를 건물 뒤로 보내기 위한 앞층 마스크
+                fgm[sh['id']] = cam_crop(sky_fg(os.path.join(root, sh['src'])), c, W, H)[0]
             if 'marks' in sh: f = marks(f, sh['marks'], u, M, txt, W / 1080)
             if 'tod' in sh: f = time_of_day(f, scalar(sh['tod'], u), W, H, scalar(sh.get('lights', [[0, 0], [1, 1]]), u))
         if 'clouds' in sh: f = clouds(f, t, scalar(sh['clouds'], u), W, H, sh.get('cloud_speed', .35))
@@ -378,12 +397,13 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
                 ramp = np.linspace(0, 1, y1 - y0) ** 1.6  # edge: 화면 끝에서 서서히(띠처럼 보이지 않게)
                 prof = {'top': ramp[::-1], 'bottom': ramp}.get(sc.get('edge'), np.sin(np.linspace(0, np.pi, y1 - y0)))[:, None, None]
                 f[y0:y1] = (f[y0:y1] * (1 - prof * a)).astype(np.uint8)
+        base, shot_id = f.copy(), act[-1]['id']
         for c in tl.get('captions', []):
             if c['t0'] - .01 <= t <= c['t1']:
                 st = {'kind': 'title', **c.get('style', {})}; kind = st['kind']
                 fi = .12 if kind == 'subt' else tl.get('cap_in', .6)  # cap_in: 자막 등장 시간(짧을수록 빠르게 튀어나옴)
                 a = ss((t - c['t0']) / fi) * ss((c['t1'] - t) / min(fi, .45))
-                rise = 0 if kind in ('subt', 'note') else (1 - ss((t - c['t0']) / (fi * 1.5))) * 26 * scale
+                rise = 0 if kind in ('subt', 'note') else (1 - ss((t - c['t0']) / (fi * 1.5))) * tl.get('cap_rise', 26) * scale
                 if 'size' in st: st['size'] = int(st['size'] * scale)
                 st['scale'] = scale
                 y = c.get('y', 1040) * scale + rise
@@ -392,6 +412,8 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
                     f = gold_line(f, y - 4 * scale, 64 * scale * ss((t - c['t0']) / 1.0), a, W, st.get('x', 72) * scale if left else None)
                     y += 14 * scale
                 f = txt.draw(f, c['text'], st, a, y)
+                if c.get('behind') and shot_id in fgm:  # behind: 글자가 건물 뒤로 지나감
+                    mm = fgm[shot_id][..., None]; f = (f * (1 - mm) + base * mm).astype(np.uint8)
         return f
 
     T = tl['duration']; t0 = t_from or 0; t1 = t_to or T
