@@ -357,16 +357,19 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
         act = [s for s in tl['shots'] if s['start'] <= t < s['end']]
         if not act: return np.zeros((H, W, 3), np.uint8)
         f = shot_frame(act[0], t)
+        raw = 1.0 if act[0].get('grade') is False else 0.0  # grade: false → 색보정 안 함(평면도 원색 유지)
         for nxt in act[1:]:
             prev_end = max(s['end'] for s in act if s is not nxt and s['start'] < nxt['start'])
             e = ss((t - nxt['start']) / max(prev_end - nxt['start'], 1e-6))
             g = shot_frame(nxt, t)
             f = cv2.addWeighted(f, 1 - e, g, e, 0)
+            raw = raw * (1 - e) + (e if nxt.get('grade') is False else 0)
             if nxt.get('transition', 'leak') == 'leak' and tl.get('leaks', 0): f = leak(f, e, W, H, hash(nxt['id']) % 7)
             if nxt.get('transition') == 'white':
                 w = math.sin(math.pi * e) * .55; f = cv2.addWeighted(f, 1 - w, np.full_like(f, 245), w, 0)
-        f = grade(f, tl.get('grade', {}), W, H, t)
-        lb = scalar(tl.get('letterbox', []), t) if tl.get('letterbox') else 0  # 영화 화면 검은 띠
+        gf = grade(f, tl.get('grade', {}), W, H, t)
+        f = gf if raw < .001 else cv2.addWeighted(gf, 1 - raw, f, raw, 0)
+        lb =scalar(tl.get('letterbox', []), t) if tl.get('letterbox') else 0  # 영화 화면 검은 띠
         if lb > .002: bh = int(H * lb); f[:bh] = 0; f[H - bh:] = 0
         for sc in tl.get('scrims', []):  # 글자 뒤 어둡게(가독성)
             if sc['t0'] <= t <= sc['t1']:
