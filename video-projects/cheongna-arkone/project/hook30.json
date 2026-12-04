@@ -1,0 +1,692 @@
+{
+ "fps": 30,
+ "W": 1080,
+ "H": 1920,
+ "root": "$ARKONE_ASSETS",
+ "grade": {
+  "contrast": 1.1,
+  "warm": 0.06,
+  "teal": 0.75,
+  "bloom": 0.45,
+  "vignette": 0.34,
+  "grain": 0.014,
+  "halation": 0.6
+ },
+ "float": 1,
+ "leaks": 1,
+ "sub_y": 1290,
+ "name": "hook30",
+ "duration": 30,
+ "letterbox": [
+  [
+   0,
+   0
+  ],
+  [
+   30,
+   0
+  ]
+ ],
+ "shots": [
+  {
+   "id": "hook",
+   "type": "image",
+   "src": "raw/img/pages/overview/overview_apt_img.v100.jpg",
+   "start": 0,
+   "end": 3.6,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.55,
+      "cy": 0.62,
+      "zoom": 1.8
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.54,
+      "cy": 0.5,
+      "zoom": 1.45
+     }
+    ]
+   ],
+   "tod": [
+    [
+     0,
+     0.6
+    ],
+    [
+     1,
+     0.75
+    ]
+   ],
+   "lights": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "parallax": 0.5,
+   "rays": [
+    [
+     0,
+     {
+      "x": 0.8,
+      "y": 0.32,
+      "a": 0.5
+     }
+    ],
+    [
+     1,
+     {
+      "x": 0.8,
+      "y": 0.32,
+      "a": 0.3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "living",
+   "type": "image",
+   "src": "raw/img/pages/interior_ot/105od_001.v100.jpg",
+   "start": 3.4,
+   "end": 8.6,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.5,
+      "cy": 0.5,
+      "zoom": 1.0
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.48,
+      "zoom": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "p3_105ob",
+   "type": "image",
+   "src": "work/plan/105ob/plan.png",
+   "start": 8.4,
+   "end": 12.0,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.5,
+      "cy": 0.66,
+      "zoom": 0.34,
+      "clamp": 0,
+      "pad": 1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.645,
+      "zoom": 0.37,
+      "clamp": 0,
+      "pad": 1
+     }
+    ]
+   ],
+   "float": 0
+  },
+  {
+   "id": "p3_136ob",
+   "type": "image",
+   "src": "work/plan/136ob/plan.png",
+   "start": 11.8,
+   "end": 15.2,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.5,
+      "cy": 0.66,
+      "zoom": 0.34,
+      "clamp": 0,
+      "pad": 1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.645,
+      "zoom": 0.37,
+      "clamp": 0,
+      "pad": 1
+     }
+    ]
+   ],
+   "float": 0
+  },
+  {
+   "id": "cafe",
+   "type": "image",
+   "src": "raw/img/pages/interior_ot/105ob_007.v100.jpg",
+   "start": 15.0,
+   "end": 17.6,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.5,
+      "cy": 0.5,
+      "zoom": 1.05
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.56,
+      "zoom": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "study",
+   "type": "image",
+   "src": "raw/img/pages/interior_ot/105ob_005.v100.jpg",
+   "start": 17.4,
+   "end": 19.8,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.55,
+      "cy": 0.5,
+      "zoom": 1.1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "zoom": 1.3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "view_sea",
+   "type": "pano",
+   "src": "work/eq/s007.jpg",
+   "start": 19.6,
+   "end": 23.6,
+   "cam": [
+    [
+     0,
+     {
+      "yaw": 24,
+      "pitch": -15,
+      "fov": 96
+     }
+    ],
+    [
+     1,
+     {
+      "yaw": 33,
+      "pitch": -14,
+      "fov": 74
+     }
+    ]
+   ],
+   "transition": "white",
+   "flare": [
+    [
+     0,
+     {
+      "x": 0.75,
+      "y": 0.08,
+      "a": 0
+     }
+    ],
+    [
+     0.6,
+     {
+      "x": 0.72,
+      "y": 0.1,
+      "a": 0.35
+     }
+    ],
+    [
+     1,
+     {
+      "x": 0.7,
+      "y": 0.1,
+      "a": 0.45
+     }
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "type": "video",
+   "src": "raw/vid/hero_video.mp4",
+   "ss": 6,
+   "speed": 0.8,
+   "start": 23.4,
+   "end": 30.0,
+   "cam": [
+    [
+     0,
+     {
+      "cx": 0.56,
+      "cy": 0.5,
+      "zoom": 1.5
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.56,
+      "cy": 0.48,
+      "zoom": 1.2
+     }
+    ]
+   ],
+   "exposure": [
+    [
+     0,
+     1
+    ],
+    [
+     0.25,
+     0.6
+    ],
+    [
+     1,
+     0.55
+    ]
+   ],
+   "flare": [
+    [
+     0,
+     {
+      "x": 0.4,
+      "y": 0.52,
+      "a": 0.2
+     }
+    ],
+    [
+     1,
+     {
+      "x": 0.4,
+      "y": 0.52,
+      "a": 0.35
+     }
+    ]
+   ],
+   "rays": [
+    [
+     0,
+     {
+      "x": 0.42,
+      "y": 0.52,
+      "a": 0.6
+     }
+    ],
+    [
+     1,
+     {
+      "x": 0.42,
+      "y": 0.52,
+      "a": 0.4
+     }
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "t0": 0.15,
+   "t1": 3.4,
+   "text": "청라에\n최고 49층",
+   "y": 740,
+   "style": {
+    "kind": "big",
+    "size": 124
+   },
+   "rule": true
+  },
+  {
+   "t0": 3.6,
+   "t1": 6.6,
+   "text": "이 집,\n아파트 아닙니다",
+   "y": 740,
+   "style": {
+    "kind": "big",
+    "size": 104
+   },
+   "rule": true
+  },
+  {
+   "t0": 6.8,
+   "t1": 8.4,
+   "text": "오피스텔입니다",
+   "y": 760,
+   "style": {
+    "kind": "big",
+    "size": 116
+   },
+   "rule": true
+  },
+  {
+   "t0": 8.6,
+   "t1": 15.0,
+   "text": "FLOOR  PLAN",
+   "y": 170,
+   "style": {
+    "kind": "kicker",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 8.6,
+   "t1": 11.8,
+   "text": "전용 105㎡",
+   "y": 300,
+   "style": {
+    "kind": "title",
+    "align": "left"
+   },
+   "rule": true
+  },
+  {
+   "t0": 8.8,
+   "t1": 11.8,
+   "text": "약 32평 · 기본형",
+   "y": 400,
+   "style": {
+    "kind": "sub",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 12.0,
+   "t1": 15.0,
+   "text": "전용 136㎡",
+   "y": 300,
+   "style": {
+    "kind": "title",
+    "align": "left"
+   },
+   "rule": true
+  },
+  {
+   "t0": 12.2,
+   "t1": 15.0,
+   "text": "약 41평 · 기본형",
+   "y": 400,
+   "style": {
+    "kind": "sub",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 15.2,
+   "t1": 19.6,
+   "text": "MULTI  BALCONY",
+   "y": 170,
+   "style": {
+    "kind": "kicker",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 15.2,
+   "t1": 17.4,
+   "text": "홈카페",
+   "y": 300,
+   "style": {
+    "kind": "title",
+    "align": "left"
+   },
+   "rule": true
+  },
+  {
+   "t0": 17.6,
+   "t1": 19.6,
+   "text": "서재",
+   "y": 300,
+   "style": {
+    "kind": "title",
+    "align": "left"
+   },
+   "rule": true
+  },
+  {
+   "t0": 15.4,
+   "t1": 19.6,
+   "text": "활용 예시 · 공식 인테리어 사진",
+   "y": 400,
+   "style": {
+    "kind": "sub",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 19.8,
+   "t1": 23.4,
+   "text": "OCEAN  VIEW",
+   "y": 170,
+   "style": {
+    "kind": "kicker",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 19.8,
+   "t1": 23.4,
+   "text": "서해 방향",
+   "y": 300,
+   "style": {
+    "kind": "title",
+    "align": "left"
+   },
+   "rule": true
+  },
+  {
+   "t0": 20.0,
+   "t1": 23.4,
+   "text": "예상 조망 · 일부 호실",
+   "y": 400,
+   "style": {
+    "kind": "sub",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 23.8,
+   "t1": 30,
+   "text": "CHEONGNA  ARKONE  PRUGIO",
+   "y": 560,
+   "style": {
+    "kind": "kicker"
+   }
+  },
+  {
+   "t0": 24.0,
+   "t1": 30,
+   "text": "청라 아크원 푸르지오",
+   "y": 610,
+   "style": {
+    "kind": "big",
+    "size": 80
+   }
+  },
+  {
+   "t0": 24.4,
+   "t1": 30,
+   "text": "오피스텔 · 전용 105 / 121 / 136㎡",
+   "y": 740,
+   "style": {
+    "kind": "sub"
+   }
+  },
+  {
+   "t0": 25.2,
+   "t1": 30,
+   "text": "댓글에 '아크원'",
+   "y": 860,
+   "style": {
+    "kind": "cta"
+   }
+  },
+  {
+   "t0": 25.8,
+   "t1": 30,
+   "text": "타입별 평면 자료를 DM으로 보내드려요",
+   "y": 970,
+   "style": {
+    "kind": "sub",
+    "size": 36
+   }
+  },
+  {
+   "t0": 26.4,
+   "t1": 30,
+   "text": "분양 상담 · 방문 예약",
+   "y": 1050,
+   "style": {
+    "kind": "sub",
+    "size": 32
+   }
+  },
+  {
+   "t0": 0,
+   "t1": 8.4,
+   "text": "CG 및 연출 영상으로 실제와 다를 수 있습니다 · 자료: 청라 아크원 푸르지오 공식 홈페이지",
+   "y": 1468,
+   "style": {
+    "kind": "note",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 8.4,
+   "t1": 15.2,
+   "text": "공식 평면도 기본형 기준 · 치수 미검증 · 평은 전용면적 환산값",
+   "y": 1468,
+   "style": {
+    "kind": "note",
+    "align": "left"
+   }
+  },
+  {
+   "t0": 19.6,
+   "t1": 23.4,
+   "text": "예상 조망 시뮬레이션 · 공식 항공VR 기준 · 호실별 조망은 다름",
+   "y": 1468,
+   "style": {
+    "kind": "note",
+    "align": "left"
+   }
+  }
+ ],
+ "caption_files": [
+  "hook30_subs.json"
+ ],
+ "scrims": [
+  {
+   "t0": 0,
+   "t1": 30,
+   "y0": 0,
+   "y1": 720,
+   "a": 0.55,
+   "edge": "top"
+  },
+  {
+   "t0": 0,
+   "t1": 30,
+   "y0": 1080,
+   "y1": 1920,
+   "a": 0.55,
+   "edge": "bottom"
+  },
+  {
+   "t0": 0,
+   "t1": 8.4,
+   "y0": 0,
+   "y1": 1920,
+   "a": 0.4
+  },
+  {
+   "t0": 23.4,
+   "t1": 30,
+   "y0": 0,
+   "y1": 1920,
+   "a": 0.35
+  }
+ ],
+ "audio": {
+  "vo": [
+   {
+    "id": "h01",
+    "at": 0.3
+   },
+   {
+    "id": "h02",
+    "at": 3.6
+   },
+   {
+    "id": "h03",
+    "at": 7.0
+   },
+   {
+    "id": "h04",
+    "at": 8.8
+   },
+   {
+    "id": "h05",
+    "at": 15.4
+   },
+   {
+    "id": "h06",
+    "at": 20.2
+   },
+   {
+    "id": "h07",
+    "at": 23.9
+   }
+  ],
+  "music": {
+   "hits": [
+    0.15,
+    6.8,
+    23.4
+   ],
+   "whoosh": [
+    3.4,
+    8.4,
+    15.0,
+    19.6
+   ],
+   "riser": [
+    [
+     5.2,
+     6.8
+    ]
+   ],
+   "bed": false
+  }
+ }
+}

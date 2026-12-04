@@ -7,6 +7,7 @@
 | --- | --- |
 | `project/opening15.json` | 15초 오프닝 테스트 |
 | `project/master120.json` · `master120.srt` | 120초 마스터(얼굴 없는 판, AI 나레이션) |
+| `project/hook30.json` · `hook30_subs.json` · `vo_hook30.json` | **30초 훅판**(얼굴 없음). 0~3초 "청라에 최고 49층" → "이 집, 아파트 아닙니다" → 평면 → 발코니 → 서해 방향 → 댓글 "아크원" DM. `tools/hook30_gen.py` 로 master_v2 장면을 재사용해 만듭니다 |
 | `project/master_v2.json` · `master_subs.json` | **120초 마스터 v2**(얼굴 없는 판). 아바타판 v2와 같은 디자인·시네마틱 효과 |
 | `project/avatar_full.json` · `avatar_full_subs.json` | **송도평당 아바타판 v2**. 전체 화면 시네마틱 영상 + 왼쪽 아래에 배경을 지운 수정이(화면 바닥에 붙여 가슴선까지) |
 | `project/avatar124.json` · `avatar_subs.json` | 아바타판 v1(위 영상 1080x1020, 아래 수정이). v2로 대체 |
