@@ -642,18 +642,29 @@
   },
   {
    "id": "p3_105ob",
-   "type": "frames",
-   "src": "work/plan3d_frames/105ob",
+   "type": "image",
+   "src": "work/plan/105ob/plan.png",
    "start": 61.6,
    "end": 68.2,
-   "speed": 1.15,
    "cam": [
     [
      0,
      {
       "cx": 0.5,
-      "cy": 0.5,
-      "zoom": 1.0
+      "cy": 0.715,
+      "zoom": 0.34,
+      "clamp": 0,
+      "pad": 1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.695,
+      "zoom": 0.37,
+      "clamp": 0,
+      "pad": 1
      }
     ]
    ],
@@ -661,18 +672,29 @@
   },
   {
    "id": "p3_121oa",
-   "type": "frames",
-   "src": "work/plan3d_frames/121oa",
+   "type": "image",
+   "src": "work/plan/121oa/plan.png",
    "start": 67.8,
    "end": 74.39999999999999,
-   "speed": 1.15,
    "cam": [
     [
      0,
      {
       "cx": 0.5,
-      "cy": 0.5,
-      "zoom": 1.0
+      "cy": 0.715,
+      "zoom": 0.34,
+      "clamp": 0,
+      "pad": 1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.695,
+      "zoom": 0.37,
+      "clamp": 0,
+      "pad": 1
      }
     ]
    ],
@@ -680,18 +702,29 @@
   },
   {
    "id": "p3_136ob",
-   "type": "frames",
-   "src": "work/plan3d_frames/136ob",
+   "type": "image",
+   "src": "work/plan/136ob/plan.png",
    "start": 74.0,
    "end": 80.6,
-   "speed": 1.15,
    "cam": [
     [
      0,
      {
       "cx": 0.5,
-      "cy": 0.5,
-      "zoom": 1.0
+      "cy": 0.715,
+      "zoom": 0.34,
+      "clamp": 0,
+      "pad": 1
+     }
+    ],
+    [
+     1,
+     {
+      "cx": 0.5,
+      "cy": 0.695,
+      "zoom": 0.37,
+      "clamp": 0,
+      "pad": 1
      }
     ]
    ],
@@ -733,8 +766,8 @@
      0,
      {
       "cx": 0.5,
-      "cy": 0.72,
-      "zoom": 0.48,
+      "cy": 0.715,
+      "zoom": 0.34,
       "clamp": 0,
       "pad": 1
      }
@@ -743,8 +776,8 @@
      1,
      {
       "cx": 0.5,
-      "cy": 0.77,
-      "zoom": 0.55,
+      "cy": 0.695,
+      "zoom": 0.37,
       "clamp": 0,
       "pad": 1
      }
@@ -1555,7 +1588,7 @@
   {
    "t0": 61.8,
    "t1": 82.4,
-   "text": "공식 평면도 기본형 기준 · 치수 미검증 · 공간 이해용 3D",
+   "text": "공식 평면도 기본형 기준 · 치수 미검증",
    "y": 962,
    "style": {
     "kind": "note"
@@ -1615,14 +1648,6 @@
    "y0": 0,
    "y1": 640,
    "a": 0.4,
-   "edge": "top"
-  },
-  {
-   "t0": 82.4,
-   "t1": 86.6,
-   "y0": 0,
-   "y1": 560,
-   "a": 0.6,
    "edge": "top"
   }
  ],
