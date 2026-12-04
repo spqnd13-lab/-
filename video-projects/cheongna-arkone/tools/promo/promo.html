@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Arkone promo</title>
+<!-- 청라 아크원 모션그래픽 안내 영상. promo_render.cjs 가 window.setup(cfg) → window.render(t) 로 한 장씩 찍음.
+     이미지·폰트는 ?root= (기본 /home/user/arkone-assets) 에서 읽음. 연락처는 cfg 로만 들어옴(이 파일에 쓰지 않음). -->
+<style>
+:root{--navy:#0F2340;--deep:#091629;--gold:#D9B26A;--mint:#5FD3B4;--ivory:#F7F2E8;--arex:#0090D2;--l7:#8A9A12;--road:#F08A24}
+@font-face{font-family:P;font-weight:400;src:url(FONT/Pretendard-Regular.otf)}
+@font-face{font-family:P;font-weight:500;src:url(FONT/Pretendard-Medium.otf)}
+@font-face{font-family:P;font-weight:600;src:url(FONT/Pretendard-SemiBold.otf)}
+@font-face{font-family:P;font-weight:700;src:url(FONT/Pretendard-Bold.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep);font-family:P,sans-serif;color:#fff;letter-spacing:-.5px}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.bgnavy{background:radial-gradient(120% 70% at 50% 20%,#1B3A66 0%,#0F2340 45%,#091629 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px}
+.el{position:absolute;will-change:transform,opacity}
+.full{position:absolute;left:0;top:0;width:1080px}
+.chip{display:inline-block;padding:10px 26px;border-radius:40px;font-weight:700;font-size:30px}
+.c-gold{background:var(--gold);color:var(--navy)} .c-mint{background:var(--mint);color:var(--navy)} .c-line{border:2px solid rgba(255,255,255,.5);color:#fff}
+.center{left:0;width:1080px;text-align:center}
+.title{font-weight:700;font-size:72px;line-height:1.2}
+.card{border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.tile{width:450px;height:150px;border-radius:28px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:22px;padding:0 26px}
+.tile.hl{border-color:var(--gold);background:rgba(217,178,106,.14)}
+.ic{width:84px;height:84px;border-radius:24px;background:rgba(95,211,180,.16);display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:52px;height:52px;fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile.hl .ic{background:rgba(217,178,106,.2)} .tile.hl .ic svg{stroke:var(--gold)}
+.lab{font-size:26px;color:rgba(255,255,255,.7);font-weight:500} .val{font-size:46px;font-weight:700;line-height:1.15}
+.note{left:72px;width:936px;font-size:24px;color:rgba(255,255,255,.62);line-height:1.4}
+.row{display:flex;align-items:center;gap:24px;width:936px;height:92px;padding:0 28px;border-radius:24px;background:rgba(255,255,255,.07)}
+.row .ck{width:52px;height:52px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;flex:none}
+.row .ck svg{width:32px;height:32px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.row b{font-size:36px;font-weight:700} .row span{font-size:28px;color:var(--gold);font-weight:600;margin-left:auto}
+#sub{z-index:5;position:absolute;left:90px;width:900px;top:1300px;text-align:center;display:none}
+#sub span{display:inline;font-size:38px;font-weight:700;line-height:1.55;padding:6px 18px;border-radius:14px;background:rgba(6,14,28,.72);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#hdr{z-index:5;position:absolute;left:72px;top:150px;font-size:26px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:2px;display:none}
+.pt{font-size:40px;font-weight:700;fill:#fff} .ps{font-size:24px;font-weight:600;fill:rgba(255,255,255,.8)}
+</style></head><body>
+<div id="hdr">CHEONGNA ARK-ONE PRUGIO · OFFICETEL</div>
+
+<!-- S1 인트로: 조감도 -->
+<section class="scene" id="s1">
+  <img class="full" data-kb="1,1.12,50,88" src="IMG/main/hero_bg.v100.jpg" style="top:-300px;height:2220px;object-fit:cover;object-position:50% 100%">
+  <div class="full" style="height:900px;background:linear-gradient(#071226ee,#07122600)"></div>
+  <div class="el center" data-in=".15" data-a="pop" style="top:330px"><span class="chip c-gold">OFFICETEL · 오피스텔</span></div>
+  <div class="el center title" data-in=".35" data-a="up" style="top:420px;font-size:108px">청라 아크원<br>푸르지오</div>
+  <div class="el center" data-in="1.1" data-a="pop" style="top:720px"><span class="chip c-mint" style="font-size:40px;padding:14px 36px">핵심만 쏙쏙 정리!</span></div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1220px">CG 연출 이미지로 실제와 다를 수 있습니다</div>
+</section>
+
+<!-- S2 단지 개요 -->
+<section class="scene bgnavy" id="s2"><div class="grid"></div>
+  <div class="el" data-in=".05" data-a="left" style="left:72px;top:250px"><span class="chip c-gold">01 · 단지 개요</span></div>
+  <div class="el title" data-in=".15" data-a="up" style="left:72px;top:330px">한눈에 보는 아크원</div>
+  <div class="el card" data-in=".3" data-a="up" style="left:72px;top:450px;width:936px;height:400px"><img data-kb="1.0,1.08,50,85" src="IMG/main/hero_bg.v100.jpg" style="object-position:50% 86%"></div>
+  <div class="el tile" data-in=".9" data-a="pop" style="left:72px;top:890px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 21V9l8 3v9M2 21h20M7 8h2M7 12h2M7 16h2M15 14h2M15 17h2"/></svg></div><div><div class="lab">총 동수</div><div class="val"><i data-count="6" style="font-style:normal">0</i>개동</div></div></div>
+  <div class="el tile" data-in="1.1" data-a="pop" style="left:558px;top:890px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></div><div><div class="lab">총 가구 수</div><div class="val"><i data-count="1855" style="font-style:normal">0</i>가구</div></div></div>
+  <div class="el tile hl" data-in="1.3" data-a="pop" style="left:72px;top:1066px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div><div><div class="lab">그중 오피스텔</div><div class="val" style="color:var(--gold)"><i data-count="987" style="font-style:normal">0</i>실</div></div></div>
+  <div class="el tile hl" data-in="1.5" data-a="pop" style="left:558px;top:1066px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><div><div class="lab">오피스텔 전용면적</div><div class="val" style="font-size:38px;color:var(--gold)">105·121·136㎡</div></div></div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1226px">자료: 청라 아크원 푸르지오 공식 홈페이지 사업개요</div>
+</section>
+
+<!-- S3 교통 노선도 (개략도) -->
+<section class="scene bgnavy" id="s3"><div class="grid"></div>
+  <div class="el" data-in=".05" data-a="left" style="left:72px;top:250px"><span class="chip c-gold">02 · 교통</span></div>
+  <div class="el title" data-in=".15" data-a="up" style="left:72px;top:330px">서울로, 한 번에</div>
+  <svg class="el" data-in="0" data-a="none" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px">
+    <g fill="none" stroke-linecap="round" stroke-width="16">
+      <path id="L1" class="dr" data-in=".5" data-d="1" pathLength="1" stroke="var(--arex)" d="M220 1150 V640"/>
+      <path id="L2" class="dr" data-in=".9" data-d="1" pathLength="1" stroke="var(--l7)" d="M540 1150 V640"/>
+      <path id="L3" class="dr" data-in="1.3" data-d="1" pathLength="1" stroke="var(--road)" stroke-dasharray="1" d="M860 1150 V640"/>
+    </g>
+    <rect class="el" data-in=".3" data-a="growx" x="200" y="1136" width="680" height="28" rx="14" fill="#fff" style="transform-origin:540px 1150px"/>
+    <g class="el" data-in=".25" data-a="pop" style="transform-origin:540px 1150px">
+      <circle cx="540" cy="1150" r="34" fill="var(--gold)"/><path d="M540 1132a12 12 0 0 1 12 12c0 9-12 22-12 22s-12-13-12-22a12 12 0 0 1 12-12z" fill="var(--navy)"/>
+    </g>
+    <text class="el ps" data-in=".4" data-a="fade" x="540" y="1222" text-anchor="middle" style="font-size:28px;fill:#fff">청라 아크원 푸르지오</text>
+    <!-- 중간 역 -->
+    <g class="el" data-in="1.0" data-a="fade"><circle cx="220" cy="930" r="14" fill="#fff" stroke="var(--arex)" stroke-width="6"/><text class="ps" x="246" y="938">청라국제도시역</text></g>
+    <g class="el" data-in="1.4" data-a="fade"><circle cx="540" cy="930" r="14" fill="#fff" stroke="var(--l7)" stroke-width="6"/><text class="ps" x="566" y="938">국제업무단지역(예정)</text></g>
+    <g class="el" data-in="1.8" data-a="fade"><circle cx="860" cy="930" r="14" fill="#fff" stroke="var(--road)" stroke-width="6"/><text class="ps" x="830" y="890" text-anchor="end">남청라IC</text></g>
+    <!-- 도착지 -->
+    <g class="el" data-in="1.5" data-a="pop" style="transform-origin:220px 640px"><circle cx="220" cy="640" r="30" fill="#fff" stroke="var(--arex)" stroke-width="10"/><text class="pt" x="220" y="575" text-anchor="middle">마곡나루</text></g>
+    <g class="el" data-in="1.9" data-a="pop" style="transform-origin:540px 640px"><circle cx="540" cy="640" r="30" fill="#fff" stroke="var(--l7)" stroke-width="10"/><text class="pt" x="540" y="575" text-anchor="middle">강남구청</text></g>
+    <g class="el" data-in="2.3" data-a="pop" style="transform-origin:860px 640px"><circle cx="860" cy="640" r="30" fill="#fff" stroke="var(--road)" stroke-width="10"/><text class="pt" x="860" y="575" text-anchor="middle">여의도</text></g>
+    <!-- 달리는 점 -->
+    <circle class="mv" data-path="L1" data-in="1.6" data-loop="1.8" r="11" fill="#fff"/>
+    <circle class="mv" data-path="L2" data-in="2.0" data-loop="1.8" r="11" fill="#fff"/>
+    <circle class="mv" data-path="L3" data-in="2.4" data-loop="1.8" r="11" fill="#fff"/>
+  </svg>
+  <div class="el" data-in="1.6" data-a="up" style="left:70px;top:470px;width:300px;text-align:center"><span class="chip" style="background:var(--arex);font-size:22px;padding:8px 14px">공항철도·9호선 직결(계획)</span></div>
+  <div class="el" data-in="2.0" data-a="up" style="left:390px;top:470px;width:300px;text-align:center"><span class="chip" style="background:var(--l7);font-size:22px;padding:8px 14px">7호선 청라연장(예정)</span></div>
+  <div class="el" data-in="2.4" data-a="up" style="left:700px;top:470px;width:320px;text-align:center"><span class="chip" style="background:var(--road);color:var(--navy);font-size:22px;padding:8px 14px">경인고속국도 지하화(예정)</span></div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1226px;top:1232px">이해를 돕기 위한 개략도 · 계획·예정 사업은 변경될 수 있습니다</div>
+</section>
+
+<!-- S4 생활 -->
+<section class="scene bgnavy" id="s4"><div class="grid"></div>
+  <div class="el" data-in=".05" data-a="left" style="left:72px;top:250px"><span class="chip c-gold">03 · 생활</span></div>
+  <div class="el title" data-in=".15" data-a="up" style="left:72px;top:330px">생활 인프라도 착착</div>
+  <div class="el card" data-in=".3" data-a="up" style="left:72px;top:450px;width:936px;height:420px"><img data-kb="1,1.12,45,40" src="IMG/location/location_map_img.v100.jpg"></div>
+  <div class="el tile" data-in=".9" data-a="pop" style="left:72px;top:900px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></div><div><div class="val" style="font-size:32px">스타필드·돔구장</div><div class="lab" style="color:var(--gold)">2028 개장 예정</div></div></div>
+  <div class="el tile" data-in="1.2" data-a="pop" style="left:558px;top:900px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div><div><div class="val" style="font-size:32px">서울아산청라병원</div><div class="lab" style="color:var(--gold)">2029 예정</div></div></div>
+  <div class="el tile" data-in="1.5" data-a="pop" style="left:72px;top:1070px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div><div><div class="val" style="font-size:32px">코스트코 청라</div><div class="lab">대형 쇼핑</div></div></div>
+  <div class="el tile" data-in="1.8" data-a="pop" style="left:558px;top:1070px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg></div><div><div class="val" style="font-size:32px">하나드림타운</div><div class="lab">업무·금융</div></div></div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1232px">지도: 공식 홈페이지 · 예정 시설은 변경될 수 있습니다</div>
+</section>
+
+<!-- S5 교육 -->
+<section class="scene bgnavy" id="s5"><div class="grid"></div>
+  <div class="el" data-in=".05" data-a="left" style="left:72px;top:250px"><span class="chip c-gold">04 · 교육</span></div>
+  <div class="el title" data-in=".15" data-a="up" style="left:72px;top:330px">단지 앞,<br>안전한 통학길</div>
+  <div class="el" data-in=".3" data-a="pop" style="left:700px;top:300px;width:280px;height:280px;border-radius:50%;background:rgba(95,211,180,.16);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:170px;height:170px;fill:none;stroke:var(--mint);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></div>
+  <div class="el row" data-in=".8" data-a="right" style="left:72px;top:640px"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><b>초등학교 신설 (예정)</b><span>도보 약 5분</span></div>
+  <div class="el row" data-in="1.1" data-a="right" style="left:72px;top:756px"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><b>중학교 신설 (계획)</b></div>
+  <div class="el row" data-in="1.4" data-a="right" style="left:72px;top:872px"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><b>경연초 · 경연중</b><span>도보거리</span></div>
+  <div class="el row" data-in="1.7" data-a="right" style="left:72px;top:988px"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><b>청라달튼외국인학교</b></div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1232px">공식 홈페이지 기준 · 신설 예정·계획은 변경될 수 있습니다</div>
+</section>
+
+<!-- S6 조망·발코니 -->
+<section class="scene bgnavy" id="s6"><div class="grid"></div>
+  <div class="el" data-in=".05" data-a="left" style="left:72px;top:250px"><span class="chip c-gold">05 · 조망 · 설계</span></div>
+  <div class="el title" data-in=".15" data-a="up" style="left:72px;top:330px">보는 집, 누리는 집</div>
+  <div class="el card" data-in=".3" data-a="up" style="left:72px;top:450px;width:936px;height:420px"><img data-kb="1,1.08,60,50" src="IMG/interior_ot/105od_001.v100.jpg"></div>
+  <div class="el" data-in=".8" data-a="pop" style="left:100px;top:790px"><span class="chip c-mint" style="font-size:26px">오션 · 시티 · 골프장 조망</span></div>
+  <div class="el card" data-in="1.6" data-a="left" style="left:72px;top:900px;width:420px;height:310px"><img data-kb="1,1.08,50,50" src="IMG/premium_ot/premium_07_img_1.v100.jpg"></div>
+  <div class="el" data-in="1.9" data-a="right" style="left:530px;top:930px;width:480px">
+    <div class="val" style="font-size:52px">멀티 발코니</div>
+    <div class="lab" style="font-size:28px;margin-top:10px">홈카페 · 서재 · 취미 공간</div>
+    <div style="font-size:28px;color:var(--gold);font-weight:600;margin-top:22px;line-height:1.4">LDK 3면 개방 또는<br>거실 2면 개방 (일부 호실)</div>
+  </div>
+  <div class="el note" data-in=".2" data-a="fade" style="top:1232px">예상 조망으로 호실별로 다릅니다 · 공식 인테리어 이미지</div>
+</section>
+
+<!-- S7 CTA -->
+<section class="scene" id="s7">
+  <img class="full" data-kb="1.08,1,50,80" src="IMG/main/hero_bg.v100.jpg" style="top:-240px;height:2160px;object-fit:cover;object-position:50% 100%">
+  <div class="full" style="height:1920px;background:linear-gradient(#071226f2 0%,#071226c0 55%,#07122660 100%)"></div>
+  <div class="el center" data-in=".1" data-a="up" style="top:300px;font-size:30px;letter-spacing:6px;color:var(--gold);font-weight:600">CHEONGNA ARK-ONE PRUGIO</div>
+  <div class="el center title" data-in=".2" data-a="up" style="top:350px;font-size:84px">청라 아크원 푸르지오</div>
+  <div class="el center" data-in=".35" data-a="up" style="top:470px;font-size:34px;color:rgba(255,255,255,.85);font-weight:500">오피스텔 · 전용 105 / 121 / 136㎡</div>
+  <div class="el" id="btn" data-in=".6" data-a="pop" data-pulse="1" style="left:190px;top:590px;width:700px;height:130px;border-radius:70px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:700;box-shadow:0 18px 50px rgba(217,178,106,.45)"><span id="btnText"></span></div>
+  <div class="el center" id="btnSub" data-in=".9" data-a="up" style="top:752px;font-size:34px;font-weight:600"></div>
+  <svg class="el" id="arrow" data-in="1.0" data-a="fade" data-bob="1" viewBox="0 0 24 24" style="left:500px;top:810px;width:80px;height:80px;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+  <div class="el" data-in="1.2" data-a="up" style="left:140px;top:920px;width:800px;padding:30px 0;border-radius:32px;background:rgba(6,14,28,.6);border:2px solid rgba(217,178,106,.5);text-align:center">
+    <div id="who" style="font-size:36px;font-weight:600"></div>
+    <div style="font-size:26px;color:rgba(255,255,255,.7);margin-top:12px">상담전화</div>
+    <div id="phone" style="font-size:72px;font-weight:700;color:var(--gold);letter-spacing:1px"></div>
+  </div>
+  <div class="el note" id="reg" data-in=".2" data-a="fade" style="top:1180px;text-align:center"></div>
+</section>
+<div id="sub"><span></span></div>
+
+<script>
+const q = new URLSearchParams(location.search), ROOT = q.get('root') || '/home/user/arkone-assets';
+document.querySelectorAll('img').forEach(i => i.src = i.getAttribute('src').replace('IMG/', 'file://' + ROOT + '/raw/img/pages/'));
+document.head.querySelector('style').textContent = document.head.querySelector('style').textContent.replaceAll('FONT/', 'file://' + ROOT + '/fonts/');
+const cl = x => Math.max(0, Math.min(1, x));
+const E = { out: p => 1 - Math.pow(1 - p, 3), back: p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); } };
+let CFG = null;
+window.setup = cfg => {
+  CFG = cfg;
+  const v = cfg.variant === 'ad';
+  document.getElementById('btnText').textContent = v ? '방문 예약하기' : "댓글에 '아크원'";
+  document.getElementById('btnSub').innerHTML = v ? '아래 <b style="color:var(--gold)">[문의하기]</b> 버튼을 눌러 주세요' : '타입별 평면 자료를 DM으로 보내드려요';
+  document.getElementById('arrow').style.visibility = v ? 'visible' : 'hidden';
+  document.getElementById('who').textContent = cfg.contact.brand + '  ·  ' + cfg.contact.office;
+  document.getElementById('phone').textContent = cfg.contact.phone;
+  document.getElementById('reg').innerHTML = cfg.contact.office_full + ' · 등록번호 ' + cfg.contact.reg + '<br>CG 연출 · 예정 사항은 변경될 수 있습니다 · 자료: 청라 아크원 푸르지오 공식 홈페이지';
+};
+const fmt = n => n.toLocaleString('ko-KR');
+window.render = t => {
+  let cur = -1;
+  CFG.scenes.forEach(([a, b], i) => { const on = t >= a && t < b; document.getElementById('s' + (i + 1)).style.display = on ? 'block' : 'none'; if (on) cur = i; });
+  document.getElementById('hdr').style.display = cur > 0 && cur < 6 ? 'block' : 'none';
+  if (cur < 0) return;
+  const [a, b] = CFG.scenes[cur], L = t - a, D = b - a, sc = document.getElementById('s' + (cur + 1));
+  sc.querySelectorAll('[data-kb]').forEach(img => {  // 느린 확대·이동: z0,z1,ox,oy (확대 기준점 %)
+    const [z0, z1, ox, oy] = img.dataset.kb.split(',').map(Number), z = z0 + (z1 - z0) * (L / D);
+    img.style.transformOrigin = ox + '% ' + oy + '%'; img.style.transform = 'scale(' + z + ')';
+  });
+  sc.querySelectorAll('.el').forEach(el => {
+    const p = cl((L - +el.dataset.in) / (+el.dataset.d || .5)), a2 = el.dataset.a; let tr = '', op = 1;
+    if (a2 === 'pop') { tr = 'scale(' + (.55 + .45 * E.back(p)) + ')'; op = cl(p * 3); }
+    else if (a2 === 'up') { tr = 'translateY(' + (1 - E.out(p)) * 50 + 'px)'; op = p; }
+    else if (a2 === 'left') { tr = 'translateX(' + -(1 - E.out(p)) * 80 + 'px)'; op = p; }
+    else if (a2 === 'right') { tr = 'translateX(' + (1 - E.out(p)) * 90 + 'px)'; op = p; }
+    else if (a2 === 'growx') { tr = 'scaleX(' + E.out(p) + ')'; op = cl(p * 4); }
+    else if (a2 === 'fade') op = p;
+    if (el.dataset.pulse && p >= 1) tr += ' scale(' + (1 + .035 * Math.sin((L - +el.dataset.in) * 6)) + ')';
+    if (el.dataset.bob) tr += ' translateY(' + 12 * Math.sin(L * 7) + 'px)';
+    el.style.transform = tr; el.style.opacity = op;
+    el.querySelectorAll('[data-count]').forEach(c => c.textContent = fmt(Math.round(+c.dataset.count * E.out(cl((L - +el.dataset.in) / 1.1)))));
+  });
+  sc.querySelectorAll('.dr').forEach(pth => { const p = cl((L - +pth.dataset.in) / +pth.dataset.d); pth.style.strokeDasharray = '1'; pth.style.strokeDashoffset = 1 - E.out(p); });
+  sc.querySelectorAll('.mv').forEach(c => {  // 노선 따라 달리는 점(아래 → 위 반복)
+    const s = L - +c.dataset.in; if (s < 0) { c.style.opacity = 0; return; }
+    const pth = document.getElementById(c.dataset.path), len = pth.getTotalLength(), u = (s % +c.dataset.loop) / +c.dataset.loop;
+    const pt = pth.getPointAtLength(len * (1 - u)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.style.opacity = Math.sin(Math.PI * u);
+  });
+  const cap = CFG.captions.find(c => t >= c[0] && t < c[1]), sub = document.getElementById('sub');
+  sub.style.display = cap ? 'block' : 'none'; if (cap) sub.firstElementChild.textContent = cap[2];
+};
+</script></body></html>
