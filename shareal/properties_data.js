@@ -1,5 +1,62 @@
 const INITIAL_PROPERTY_DATA = [
   {
+    "id": "P-YSJ-58",
+    "regionCity": "인천시",
+    "regionGu": "미추홀구",
+    "regionDong": "주안동",
+    "type": "오피스텔",
+    "tradeType": "매매",
+    "title": "주안동 골드클래스 1002호 (오피스텔)",
+    "address": "인천광역시 미추홀구 미추홀대로597번길 22 (골드클래스, 주안동 1457-3)",
+    "dongHo": "1002호",
+    "deposit": 16500,
+    "monthlyRent": 0,
+    "maintenanceFee": 5,
+    "area": "전용 20.2평 (66.914㎡)",
+    "floor": "10층 / 11층",
+    "roomCount": "방3 / 욕실1",
+    "features": "테라스, 포쉐린타일 거실, 채광·통풍 양호, 주차 가능, 관리비 월 5만원",
+    "publicMemo": "주안동 골드클래스 10층 오피스텔 매매. 전용 66.914㎡(20.2평), 방3·욕실1, 2015.1.23 사용승인, 지상 11층. 테라스, 포쉐린타일 거실, 채광·통풍 양호, 주차 가능. 관리비 월 5만원.",
+    "contacts": {
+      "clientName": "",
+      "clientPhone": "",
+      "ownerName": "",
+      "ownerPhone": "",
+      "privateMemo": ""
+    },
+    "status": "진행중",
+    "createdById": "user_admin",
+    "createdByName": "유수정 (대표자)",
+    "createdAt": "2026-12-04",
+    "photos": [],
+    "schedules": {
+      "meeting": {
+        "date": "",
+        "memo": ""
+      },
+      "contract": {
+        "date": "",
+        "memo": ""
+      },
+      "signing": {
+        "date": "",
+        "memo": ""
+      },
+      "balance": {
+        "date": "",
+        "memo": ""
+      },
+      "expiry": {
+        "date": "",
+        "memo": ""
+      },
+      "reminder": {
+        "date": "",
+        "memo": ""
+      }
+    }
+  },
+  {
     "id": "P-YSJ-57",
     "regionCity": "인천시",
     "regionGu": "연수구",
