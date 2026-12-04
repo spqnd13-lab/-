@@ -1,6 +1,6 @@
 """timeline.json 의 audio 항목 → 음악(직접 합성, 저작권 문제 없음) + 효과음 + 나레이션 믹스 wav.
 usage: python3 audio.py <timeline.json> <vo_dir> <out.wav>
-music: {"hits":[초], "whoosh":[초], "riser":[[시작,끝]], "chords": 선택}
+music: {"hits":[초], "whoosh":[초], "riser":[[시작,끝]], "chords": 선택, "bed": false 면 배경음악 없이 효과음만}
 """
 import json, sys, subprocess, os
 import numpy as np
@@ -82,7 +82,7 @@ def bells(T, chords, sec=4.0):
 def main(tl_path, vo_dir, out):
     tl = json.load(open(tl_path)); T = tl['duration']; a = tl['audio']; m = a.get('music', {}); n = int(T * SR)
     ch = m.get('chords', CHORDS)
-    mus = strings(T, ch) + sub_drone(T, ch) + bells(T, ch)
+    mus = strings(T, ch) + sub_drone(T, ch) + bells(T, ch) if m.get('bed', True) else np.zeros(n)  # bed: false → 배경음악 없이 효과음만
     fx = np.zeros(n)
     for h in m.get('hits', []): fx += hit(n, h)
     for w in m.get('whoosh', []): fx += whoosh(n, w)
