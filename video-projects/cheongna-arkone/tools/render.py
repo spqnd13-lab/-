@@ -381,9 +381,9 @@ def render(tl_path, out, t_from=None, t_to=None, stills=None, still_dir=None, sc
         for c in tl.get('captions', []):
             if c['t0'] - .01 <= t <= c['t1']:
                 st = {'kind': 'title', **c.get('style', {})}; kind = st['kind']
-                fi = .12 if kind == 'subt' else .6
+                fi = .12 if kind == 'subt' else tl.get('cap_in', .6)  # cap_in: 자막 등장 시간(짧을수록 빠르게 튀어나옴)
                 a = ss((t - c['t0']) / fi) * ss((c['t1'] - t) / min(fi, .45))
-                rise = 0 if kind in ('subt', 'note') else (1 - ss((t - c['t0']) / .9)) * 26 * scale
+                rise = 0 if kind in ('subt', 'note') else (1 - ss((t - c['t0']) / (fi * 1.5))) * 26 * scale
                 if 'size' in st: st['size'] = int(st['size'] * scale)
                 st['scale'] = scale
                 y = c.get('y', 1040) * scale + rise
