@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0c1a24;overflow:hidden}</style></head>
+<body>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module">
+// 공식 평면도(바닥) + 검은 벽체 외곽선을 세워 올리는 3D. 치수 미검증: 벽 높이는 도면 너비 비례값.
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1080, H = +q.get('h') || 1920;
+const data = await (await fetch(q.get('dir') + '/walls.json')).json();
+const tex = await new THREE.TextureLoader().loadAsync(q.get('dir') + '/plan.png');
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c1a24); scene.fog = new THREE.Fog(0x0c1a24, 70, 140);
+const S = 16 / data.w;                   // 도면 너비 16 단위
+const PW = data.w * S, PH = data.h * S, WALL = 2.35;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshStandardMaterial({ map: tex, roughness: .9 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const base = new THREE.Mesh(new THREE.BoxGeometry(PW + .6, .3, PH + .6), new THREE.MeshStandardMaterial({ color: 0x1d2c36, roughness: .8 }));
+base.position.y = -.16; scene.add(base);
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf3eee4, roughness: .7 });
+const capMat = new THREE.MeshStandardMaterial({ color: 0x2a2f33, roughness: .6 });
+const walls = [];
+const P = ([x, y]) => new THREE.Vector2(x * S - PW / 2, -(y * S - PH / 2));
+for (const s of data.shapes) {
+  const sh = new THREE.Shape(s.outer.map(P));
+  for (const h of s.holes) sh.holes.push(new THREE.Path(h.map(P)));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: WALL, bevelEnabled: false });
+  g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, [capMat, wallMat]); m.castShadow = m.receiveShadow = true;
+  const bb = new THREE.Box3().setFromObject(m); const c = bb.getCenter(new THREE.Vector3());
+  m.userData.delay = Math.hypot(c.x, c.z) / 12;   // 가운데부터 바깥으로 차례로 올라옴
+  scene.add(m); walls.push(m);
+}
+scene.add(new THREE.HemisphereLight(0xeef2f8, 0x6b5a45, 1.6));
+const sun = new THREE.DirectionalLight(0xffe6c0, 2.2); sun.position.set(-9, 14, 7); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(32, W / H, .1, 200);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const orbit0 = +q.get('orbit') || 0;  // 글자가 바로 읽히게 도면 방향 그대로
+window.setT = (t, T) => {
+  // 0~1.2초: 위에서 본 평면 / 1.2~3.4초: 벽이 올라오며 기울어짐 / 이후 천천히 회전
+  const rise = ease((t - 1.0) / 2.2);
+  for (const m of walls) m.scale.y = Math.max(.001, ease((t - 1.0 - m.userData.delay * .6) / 1.6));
+  const tilt = ease((t - .8) / 2.8);
+  const ang = orbit0 + (-0.3 + 0.6 * t / T);
+  const dist = 50 - 7 * ease(t / T);
+  const elev = (Math.PI / 2 - .001) - tilt * 0.72;
+  cam.position.set(Math.sin(ang) * Math.cos(elev) * dist, Math.sin(elev) * dist, Math.cos(ang) * Math.cos(elev) * dist);
+  cam.up.set(0, 1, 0); if (tilt < .02) cam.up.set(-Math.sin(ang), 0, -Math.cos(ang));
+  cam.lookAt(0, rise * .6, 0);
+  renderer.render(scene, cam);
+};
+window.ready = true;
+</script></body></html>

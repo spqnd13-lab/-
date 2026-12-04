@@ -1,0 +1,45 @@
+# 청라 아크원 푸르지오 오피스텔 필름 — 편집 가능한 프로젝트
+
+영상은 **타임라인 JSON 한 장**으로 다시 만들 수 있습니다. 장면 순서, 카메라 움직임, 자막, 나레이션 위치, 효과음을 모두 JSON에서 고칩니다.
+원본 이미지·영상·VR(저작권 자료)은 이 저장소에 넣지 않았습니다. 로컬 폴더 `$ARKONE_ASSETS`(기본 `/home/user/arkone-assets`)에 둡니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `project/opening15.json` | 15초 오프닝 테스트 |
+| `project/master120.json` · `master120.srt` | 120초 마스터(얼굴 없는 판, AI 나레이션) |
+| `project/master_v2.json` · `master_subs.json` | **120초 마스터 v2**(얼굴 없는 판). 아바타판 v2와 같은 디자인·시네마틱 효과 |
+| `project/avatar_full.json` · `avatar_full_subs.json` | **송도평당 아바타판 v2**. 전체 화면 시네마틱 영상 + 오른쪽에 배경을 지운 수정이(가슴선까지) |
+| `project/avatar124.json` · `avatar_subs.json` | 아바타판 v1(위 영상 1080x1020, 아래 수정이). v2로 대체 |
+| `project/vo.json` | 나레이션 문장(지시서 그대로) |
+| `assets-manifest.json` | 쓴 자료의 URL·해상도·출처 페이지·취득일·사용권 상태, 뺀 자료와 이유 |
+| `view-check.md` | 방위·조망 검증표 |
+| `tools/` | 렌더러와 보조 도구 |
+
+## 다시 만들기
+1. 자료를 준비합니다. 공식 홈페이지 원본은 `$ARKONE_ASSETS/raw` 에 둡니다(`assets-manifest.json` 의 URL).
+2. VR 파노라마를 만듭니다: `python3 tools/pano.py equi raw/vr/media/<scene>/ work/eq/s007.jpg`
+3. 평면 3D를 만듭니다.
+   - `python3 tools/plan_prep.py raw/img/pages/unit_ot/unit_plan_105ob.jpg work/plan/105ob`
+   - `node tools/plan3d_render.js work/plan/105ob work/plan3d_frames/105ob 7.6 30 0` (three.js 0.160)
+4. 나레이션을 만듭니다: `python3 tools/vo.py project/vo.json out/vo`
+5. 영상을 렌더합니다: `python3 tools/render.py project/master120.json out.mp4`
+   - 미리보기 스틸: `--still 3,30,90 <폴더> --scale 0.4`
+6. 음악·효과음·나레이션을 섞습니다: `python3 tools/audio.py project/master120.json out/vo mix.wav` → ffmpeg 로 합칩니다.
+7. 아바타판 v2는 배경을 지워 얹습니다: `python3 tools/avatar_key.py film.mp4 avatar.mp4 mix.wav out.mp4 [x y scale]`
+   - 아바타 영상의 검은 배경을 가장자리에서부터 지웁니다. 검은 옷은 남습니다.
+   - 기본 위치는 x 486, y 500, 크기 0.55입니다. 원본에서 0,120~1080,1500 구간(가슴선까지)을 잘라 씁니다.
+   - v1(위아래 분할)은 `tools/compose_avatar.sh` 입니다.
+
+## v2 디자인(아바타판·마스터 공통)
+- **시네마틱**: 영화식 위아래 검은 띠(오프닝·엔딩), 드론처럼 흔들리는 카메라, 하늘·건물을 나눈 시차 이동, 빛줄기, 금빛 라이트릭 전환, 필름 색보정(할레이션·그레인)
+- **글자**: 섹션 번호 키커(예: 01 OCEAN VIEW)와 금색 선, 큰 제목, 보조 문구를 왼쪽에 정렬합니다. 핵심 낱말은 남색 띠 자막에 금색으로 표시합니다.
+- **고지**: 화면 아래 작은 글씨로 넣었습니다. 예상 조망, CG 연출, 예정 시설, 치수 미검증을 알립니다.
+
+## 한계(지시서 4·7항)
+- **유료 영상 생성 API는 쓰지 않았습니다.** 결제 승인이 없었고 Blender도 없습니다.
+  - 대신 공식 이미지·영상에 2.5D 카메라(밀기·당기기·하강), 구름 통과 레이어, 렌즈 플레어, 색보정을 넣었습니다.
+  - 평면은 Three.js 3D로 만들었습니다.
+- **보이지 않는 외관은 만들지 않았습니다.** 장면 사이는 다른 공식 앵글로 넘어갑니다.
+- **노을·야경은 공식 주간 조감도의 색을 바꾼 CG 연출**입니다. 화면에 그렇게 적었습니다.
+- **3D 평면은 공식 기본형 도면의 검은 벽체를 세운 것**입니다. 치수는 검증하지 않았고 가구는 도면 그림으로 둡니다.
+- **음악은 직접 합성**했습니다(오케스트라 녹음 아님). 라이선스 오케스트라 음원으로 바꾸려면 `audio.py` 출력 대신 음원을 넣으면 됩니다.
