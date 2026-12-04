@@ -282,7 +282,7 @@ class Text:
         key = (text, json.dumps(style, sort_keys=True))
         if key in s.cache: return s.cache[key]
         k = s.KINDS[style.get('kind', 'title')]; sc = style.get('scale', 1)
-        f = s.font(k[0], style.get('size', int(k[1] * sc))); track = k[2] * sc; col = k[3]; band = k[4]
+        f = s.font(k[0], style.get('size', int(k[1] * sc))); track = k[2] * sc; col = tuple(style.get('color', k[3])); band = k[4]
         lines = text.split('\n'); lh = int(f.size * (1.62 if band else 1.32)); padx, pady = int(f.size * .55), int(f.size * .26)
         img = Image.new('RGBA', (s.W, lh * len(lines) + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
         for li, line in enumerate(lines):

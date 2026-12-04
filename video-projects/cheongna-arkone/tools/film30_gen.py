@@ -4,11 +4,12 @@
   명조 헤드라인 + 금색 명조 숫자 + 자간 넓은 영문 라벨 · 2.5~3.6초 하드컷 · 자막 0.4초 페이드(이동 없음) ·
   글자가 건물 뒤로 지나가는 깊이 1컷 · 엔드카드 3.5초 이상.
 연락처는 공개 저장소에 두지 않음: 비공개 homebiz-ops/studio/arkone/contact.json 을 읽어 결과 JSON(저장소 밖)에만 씀.
-먼저: python3 tools/vo.py project/vo_peak30.json $OUT/../vo_peak30"""
+먼저: python3 tools/vo.py project/vo_film30.json $OUT/../vo_film30 (여자 목소리 SunHi, 서술형 — 화면 글자를 그대로 읽지 않음)"""
 import json, subprocess, os
 A = '/home/user/arkone-assets'
-VO = os.environ.get('VO_DIR', f'{A}/out/vo_peak30'); OUT = os.environ.get('OUT', f'{A}/out/film30')
+VO = os.environ.get('VO_DIR', f'{A}/out/vo_film30'); OUT = os.environ.get('OUT', f'{A}/out/film30')
 CT = json.load(open(os.environ.get('CONTACT', '/home/user/homebiz-ops/studio/arkone/contact.json')))
+LINE = {l['id']: l['text'] for l in json.load(open(os.path.join(os.path.dirname(__file__), '../project/vo_film30.json')))['lines']}  # 자막 = 실제 나레이션
 dur = lambda i: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{VO}/{i}.wav']))
 P = 'raw/img/pages/'; X = 96  # 왼쪽 여백(안전영역)
 LH = {'label': 1.32, 'shead': 1.32, 'snum': 1.2, 'sub': 1.32, 'note': 1.32}
@@ -44,12 +45,12 @@ LIST = ['서울과 하나되는 교통망', '업무단지 대표 브랜드타운
 
 def build(variant):
     shots, caps, vo, ticks, srt = [], [], [], [], []
-    HOOK = 3.0
+    HOOK = max(3.0, round(.4 + dur('k00') + .35, 2))
     shots.append(dict(id='hook', type='video', src='raw/vid/hero_video_m_2.mp4', ss=0, speed=1.0, start=0, end=HOOK,
                       cam=[[0, {"cx": .5, "cy": .5, "zoom": 1.0}], [1, {"cx": .5, "cy": .49, "zoom": 1.03}]]))
     caps += [C(.1, HOOK, 'THE  PEAK  OF  CHEONGNA', 300, 'label', size=30), C(.2, HOOK, '청라의 정점', 350, 'shead', size=124),
-             C(1.0, HOOK, '완성된 라이프', 520, 'snum', size=84), C(.1, HOOK, 'CG 연출 · 실제와 다를 수 있습니다', 1372, 'note', size=28, align='left', x=X)]
-    vo.append({"id": "k00", "at": .5}); srt.append((.5, .5 + dur('k00'), '청라의 정점, 완성된 라이프'))
+             C(1.0, HOOK, '완성된 라이프', 520, 'snum', size=84, color=[20, 37, 64]), C(.1, HOOK, 'CG 연출 · 실제와 다를 수 있습니다', 1372, 'note', size=28, align='left', x=X)]
+    vo.append({"id": "k00", "at": .4}); srt.append((.4, .4 + dur('k00'), LINE['k00']))
     t = HOOK
     for i, (vid, sh, lab, head, num, sub, note) in enumerate(POINTS):
         d = max(2.5, dur(vid) + .6); a, b = t, t + d
@@ -62,7 +63,7 @@ def build(variant):
             if num: items.append(('snum', num, 120 if len(num) < 6 else 96, 10))
             caps += block(a, b, items + [('sub', sub, 38, 0)])
         caps.append(C(a + .05, b, note, 1372, 'note', size=28, align='left', x=X))
-        vo.append({"id": vid, "at": round(a + .15, 2)}); srt.append((a + .15, a + .15 + dur(vid), head.replace('\n', ' ')))
+        vo.append({"id": vid, "at": round(a + .15, 2)}); srt.append((a + .15, a + .15 + dur(vid), LINE[vid]))
         t = b
     S0, S1 = t, t + 4.0  # 한눈에
     shots.append(dict(id='sum', type='image', src=P + 'main/hero_bg.v100.jpg', start=round(S0, 2), end=round(S1, 2), tod=[[0, .6], [1, .65]], lights=[[0, .4], [1, .5]],
@@ -72,7 +73,7 @@ def build(variant):
         caps += [C(S0 + .4 + j * .22, S1, f'0{j + 1}', 462 + j * 84, 'snum', size=52, align='left', x=X),
                  C(S0 + .4 + j * .22, S1, line, 470 + j * 84, 'sub', size=44, align='left', x=X + 96)]
     caps.append(C(S0 + .05, S1, '예정·계획 사항은 변경될 수 있습니다', 1372, 'note', size=28, align='left', x=X))
-    vo.append({"id": "k07", "at": round(S0 + .2, 2)}); srt.append((S0 + .2, S0 + .2 + dur('k07'), '이 모든 걸, 한 번에'))
+    vo.append({"id": "k07", "at": round(S0 + .2, 2)}); srt.append((S0 + .2, S0 + .2 + dur('k07'), LINE['k07']))
     # 엔드카드 (정지에 가깝게 3.5초 이상)
     cta = 'k09' if variant == 'ad' else 'k08'
     E0 = S1; E1 = E0 + max(4.0, .3 + dur(cta) + 1.0)
@@ -84,14 +85,12 @@ def build(variant):
     if variant == 'ad':
         caps += [C(E0 + .5, E1, 'VISIT  RESERVATION  ·  방문 예약 상담', 960, 'label', size=28), C(E0 + .6, E1, ph, 1000, 'snum', size=104),
                  C(E0 + .8, E1, who, 1150, 'sub', size=36), C(E0 + 1.0, E1, '아래 [문의하기]로 방문 예약을 남겨 주세요', 1220, 'sub', size=34)]
-        line = '방문 예약은, 아래 문의하기로 편하게 남겨 주세요'
     else:
         caps += [C(E0 + .5, E1, "댓글에 '아크원'", 950, 'cta', size=56), C(E0 + .7, E1, '타입별 평면 자료를 DM으로 보내드려요', 1060, 'sub', size=34),
                  C(E0 + .9, E1, f'상담전화  {ph}', 1135, 'snum', size=56), C(E0 + 1.0, E1, who, 1225, 'sub', size=34)]
-        line = "타입별 평면 자료는, 댓글에 '아크원' 남겨 주시면 DM으로 보내드립니다"
     caps += [C(E0 + .05, E1, f"{CT['office_full']} · 등록번호 {CT['reg']}", 1330, 'note', size=26),
              C(E0 + .05, E1, 'CG 연출 · 예정 사항은 변경될 수 있습니다 · 자료: 청라 아크원 푸르지오 공식 홈페이지', 1370, 'note', size=24)]
-    vo.append({"id": cta, "at": round(E0 + .3, 2)}); srt.append((E0 + .3, E0 + .3 + dur(cta), line))
+    vo.append({"id": cta, "at": round(E0 + .3, 2)}); srt.append((E0 + .3, E0 + .3 + dur(cta), LINE[cta]))
     T = round(E1, 2)
     scrims = [{"t0": 0, "t1": HOOK, "y0": 0, "y1": 760, "a": .45, "edge": "top"},
               {"t0": HOOK, "t1": S0, "y0": 700, "y1": 1920, "a": .8, "edge": "bottom"},
