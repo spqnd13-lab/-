@@ -28,7 +28,16 @@
     "createdById": "user_admin",
     "createdByName": "유수정 (대표자)",
     "createdAt": "2026-12-04",
-    "photos": [],
+    "photos": [
+      "images/p-ysj-58-1.jpg",
+      "images/p-ysj-58-2.jpg",
+      "images/p-ysj-58-3.jpg",
+      "images/p-ysj-58-4.jpg",
+      "images/p-ysj-58-5.jpg",
+      "images/p-ysj-58-6.jpg",
+      "images/p-ysj-58-7.jpg",
+      "images/p-ysj-58-8.jpg"
+    ],
     "schedules": {
       "meeting": {
         "date": "",
