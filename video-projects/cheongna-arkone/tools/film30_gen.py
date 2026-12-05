@@ -7,7 +7,7 @@
 먼저: python3 tools/vo.py project/vo_film30.json $OUT/../vo_film30 (여자 목소리 SunHi, 서술형 — 화면 글자를 그대로 읽지 않음)"""
 import json, subprocess, os
 A = '/home/user/arkone-assets'
-VO = os.environ.get('VO_DIR', f'{A}/out/vo_film30'); OUT = os.environ.get('OUT', f'{A}/out/film30')
+VO = os.environ.get('VO_DIR', f'{A}/out/vo_film30_misa'); OUT = os.environ.get('OUT', f'{A}/out/film30')
 CT = json.load(open(os.environ.get('CONTACT', '/home/user/homebiz-ops/studio/arkone/contact.json')))
 LINE = {l['id']: l['text'] for l in json.load(open(os.path.join(os.path.dirname(__file__), '../project/vo_film30.json')))['lines']}  # 자막 = 실제 나레이션
 dur = lambda i: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{VO}/{i}.wav']))
@@ -26,22 +26,22 @@ def block(a, b, items, bottom=1330, x=X):
 
 # (vo, 배경, 라벨, 헤드라인, 금색 숫자 또는 None, 설명, 고지)
 POINTS = [
-  ('k01', dict(type='image', src=P + 'location/location_map_img.v100.jpg', exposure=[[0, .8], [1, .8]],
-               cam=[[0, {"cx": .5, "cy": .5, "zoom": 1.0}], [1, {"cx": .5, "cy": .5, "zoom": 1.05}]]),
-   '01  ·  CONNECTED', '서울과 하나되는\n교통 네트워크', None, '국제업무단지역(예정) · 청라국제도시역\n경인고속국도 지하화(예정)', '예정 사업은 변경될 수 있습니다'),
+  ('k04', dict(type='image', src=P + 'main/premium_img_left_01.v100.jpg', cam=[[0, {"cx": .3, "cy": .5, "zoom": 1.0}], [1, {"cx": .36, "cy": .5, "zoom": 1.0}]]),
+   '01  ·  EDUCATION', '단지 앞\n안전한 통학길', None, '초교 신설(예정) · 중교 신설(계획)\n경연초·중 · 청라달튼외국인학교', '예정·계획 사항은 변경될 수 있습니다'),
   ('k02', dict(type='image', src=P + 'main/hero_bg.v100.jpg', fg_mask=True, tod=[[0, .5], [1, .55]], lights=[[0, .2], [1, .3]],
                cam=[[0, {"cx": .5, "cy": .8, "zoom": 1.5}], [1, {"cx": .5, "cy": .8, "zoom": 1.44}]]),
    '02  ·  BRAND TOWN', '청라국제업무단지\n대표 브랜드타운', None, '총 6개동 · 1,855가구 · 오피스텔 987실', 'CG 연출 · 실제와 다를 수 있습니다'),
-  ('k03', dict(type='pano', src='work/eq/s007.jpg', cam=[[0, {"yaw": 26, "pitch": -12, "fov": 84}], [1, {"yaw": 30, "pitch": -12, "fov": 80}]]),
-   '03  ·  VIEW', '오션 · 시티 · 골프장\n조망 특화', None, 'LDK 3면 개방 또는 거실 2면 개방(일부 호실)', '예상 조망 · 호실별로 다릅니다'),
-  ('k04', dict(type='image', src=P + 'main/premium_img_left_01.v100.jpg', cam=[[0, {"cx": .3, "cy": .5, "zoom": 1.0}], [1, {"cx": .36, "cy": .5, "zoom": 1.0}]]),
-   '04  ·  EDUCATION', '단지 앞\n안전한 통학길', None, '초교 신설(예정) · 중교 신설(계획)\n경연초·중 · 청라달튼외국인학교', '예정·계획 사항은 변경될 수 있습니다'),
+  ('k01', dict(type='image', src=P + 'location/location_map_img.v100.jpg', exposure=[[0, .8], [1, .8]],
+               cam=[[0, {"cx": .5, "cy": .5, "zoom": 1.0}], [1, {"cx": .5, "cy": .5, "zoom": 1.05}]]),
+   '03  ·  CONNECTED', '서울과 하나되는\n교통 네트워크', None, '국제업무단지역(예정) · 청라국제도시역\n경인고속국도 지하화(예정)', '예정 사업은 변경될 수 있습니다'),
   ('k05', dict(type='image', src=P + 'main/premium_img_left_02.v100.jpg', cam=[[0, {"cx": .5, "cy": .5, "zoom": 1.0}], [1, {"cx": .5, "cy": .48, "zoom": 1.05}]]),
-   '05  ·  LIFESTYLE', '스타필드 청라 · 돔구장', '2028', '개장 예정 · 서울아산청라병원 2029 예정\n코스트코 · 하나드림타운', '예정 시설은 변경될 수 있습니다'),
+   '04  ·  LIFESTYLE', '스타필드 청라 · 돔구장', '2028', '개장 예정 · 서울아산청라병원 2029 예정\n코스트코 · 하나드림타운', '예정 시설은 변경될 수 있습니다'),
+  ('k03', dict(type='pano', src='work/eq/s007.jpg', cam=[[0, {"yaw": 26, "pitch": -12, "fov": 84}], [1, {"yaw": 30, "pitch": -12, "fov": 80}]]),
+   '05  ·  VIEW', '오션 · 시티 · 골프장\n조망 특화', None, 'LDK 3면 개방 또는 거실 2면 개방(일부 호실)', '예상 조망 · 호실별로 다릅니다'),
   ('k06', dict(type='image', src=P + 'main/premium_visual_img_03.v100.jpg', cam=[[0, {"cx": .5, "cy": .5, "zoom": 1.0}], [1, {"cx": .53, "cy": .5, "zoom": 1.05}]]),
    '06  ·  OFFICETEL', '희소한 중대형\n멀티 발코니', '105 · 121 · 136㎡', '오피스텔 전용면적', '공식 인테리어 이미지 · 연출 사진'),
 ]
-LIST = ['서울과 하나되는 교통망', '업무단지 대표 브랜드타운', '오션 · 시티 · 골프장 조망', '단지 앞 안전한 통학길', '스타필드 · 병원 생활권', '중대형 멀티 발코니']
+LIST = ['단지 앞 초교 신설(예정)', '업무단지 대표 브랜드타운', '7호선 청라연장(예정)', '스타필드 · 병원 생활권(예정)', '오션 · 시티 · 골프장 조망', '중대형 멀티 발코니']  # 대본 순서(12-05 ElevenLabs판)
 
 def build(variant):
     shots, caps, vo, ticks, srt = [], [], [], [], []
@@ -96,7 +96,7 @@ def build(variant):
               {"t0": HOOK, "t1": S0, "y0": 700, "y1": 1920, "a": .8, "edge": "bottom"},
               {"t0": S0, "t1": S1, "y0": 0, "y1": 1100, "a": .55, "edge": "top"},
               {"t0": E0, "t1": T, "y0": 0, "y1": 1920, "a": .5}]
-    p2 = shots[2]; scrims.append({"t0": p2['start'], "t1": p2['end'], "y0": 0, "y1": 800, "a": .6, "edge": "top"})
+    p2 = next(x for x in shots if x.get('fg_mask')); scrims.append({"t0": p2['start'], "t1": p2['end'], "y0": 0, "y1": 800, "a": .6, "edge": "top"})
     tl = dict(name=f'film30_{variant}', fps=30, W=1080, H=1920, root='$ARKONE_ASSETS', duration=T, float=0, leaks=0, cap_in=.4, cap_rise=0, sub_y=1180,
               grade={"contrast": 1.1, "warm": .02, "teal": .55, "sat": .82, "crush": .05, "bloom": .05, "vignette": .3, "grain": .006, "halation": 0},
               shots=shots, captions=caps, scrims=scrims,
