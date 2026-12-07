@@ -389,11 +389,7 @@
   </footer>
 
   <!-- 매물 데이터베이스 연동 -->
-<<<<<<< Updated upstream
-  <script src="properties_data.js?v=145"></script>
-=======
-  <script src="properties_data.js?v=147"></script>
->>>>>>> Stashed changes
+  <script src="properties_data.js?v=146"></script>
   <script>
     function isHousingProperty(p) {
       const type = p.type || '';
@@ -615,11 +611,7 @@
 
       let properties = [];
       try {
-<<<<<<< Updated upstream
-        const stored = localStorage.getItem('SMART_BROKER_PROPERTIES_V143');
-=======
-        const stored = localStorage.getItem('SMART_BROKER_PROPERTIES_V145');
->>>>>>> Stashed changes
+        const stored = localStorage.getItem('SMART_BROKER_PROPERTIES_V144');
         if (stored) properties = JSON.parse(stored);
       } catch (e) {}
 
@@ -632,11 +624,7 @@
         const missingYSJ = YUSUJEONG_PROPERTIES.filter(p => !existingIds.has(p.id));
         if (missingYSJ.length > 0) {
           properties = [...missingYSJ, ...properties];
-<<<<<<< Updated upstream
-          localStorage.setItem('SMART_BROKER_PROPERTIES_V143', JSON.stringify(properties));
-=======
-          localStorage.setItem('SMART_BROKER_PROPERTIES_V145', JSON.stringify(properties));
->>>>>>> Stashed changes
+          localStorage.setItem('SMART_BROKER_PROPERTIES_V144', JSON.stringify(properties));
         }
       }
 
