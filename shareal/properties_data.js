@@ -851,7 +851,9 @@ const INITIAL_PROPERTY_DATA = [
     "createdById": "user_admin",
     "createdByName": "유수정 (대표자)",
     "createdAt": "2026-12-07",
-    "photos": [],
+    "photos": [
+      "images/cards/wide/card_P-YSJ-79.webp"
+    ],
     "schedules": {
       "meeting": {
         "date": "",
@@ -1592,7 +1594,9 @@ const INITIAL_PROPERTY_DATA = [
     "createdById": "user_admin",
     "createdByName": "유수정 (대표자)",
     "createdAt": "2026-12-07",
-    "photos": [],
+    "photos": [
+      "images/cards/wide/card_P-YSJ-67.webp"
+    ],
     "schedules": {
       "meeting": {
         "date": "",
@@ -1649,7 +1653,9 @@ const INITIAL_PROPERTY_DATA = [
     "createdById": "user_admin",
     "createdByName": "유수정 (대표자)",
     "createdAt": "2026-12-07",
-    "photos": [],
+    "photos": [
+      "images/cards/wide/card_P-YSJ-68.webp"
+    ],
     "schedules": {
       "meeting": {
         "date": "",
