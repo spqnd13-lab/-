@@ -798,25 +798,41 @@
         .replace(/^\n+|\n+$/g, '');
     }
 
+    // 사무소 주소의 '송도AIT센터 상가141호'는 매물 호수가 아니므로 호수 가림 대상에서 빼고 원문 그대로 둔다
+    const OFFICE_ADDRESS_RE = /송도\s*AIT\s*센터\s*상가\s*141호/g;
+    const OFFICE_ADDRESS_TOKEN_RE = /\u0001(\d+)\u0001/g;
+    function withOfficeAddressKept(text, transform) {
+      const kept = [];
+      const shielded = String(text).replace(OFFICE_ADDRESS_RE, function (m) {
+        kept.push(m);
+        return '\u0001' + (kept.length - 1) + '\u0001';
+      });
+      return String(transform(shielded)).replace(OFFICE_ADDRESS_TOKEN_RE, function (_, i) {
+        return kept[Number(i)];
+      });
+    }
+
     function cleanMemoOfUnits(memo, floorStr) {
       if (!memo) return '';
-      return tidyTextLines(String(memo).split('\n').map(function (line) {
-        let cleaned = line;
-        cleaned = cleaned.replace(/\d+~\d+호/g, floorStr || '');
-        cleaned = cleaned.replace(/\d+[·,\+]\d+호/g, floorStr || '');
-        cleaned = cleaned.replace(/[B지]0?\d+호/g, floorStr || '반지하');
-        cleaned = cleaned.replace(/(\d+층)\s*[A-Za-z0-9\-]+호/g, '$1');
-        if (floorStr) {
-          cleaned = cleaned.replace(/(\d+동)\s*\d+호/g, `$1 ${floorStr}`);
-          cleaned = cleaned.replace(/\b\d+호\b|\s\d+호/g, ` ${floorStr}`);
-          cleaned = cleaned.replace(/\d+호(?!선)/g, floorStr);
-        } else {
-          cleaned = cleaned.replace(/\d+호(?!선)/g, '');
-        }
-        cleaned = cleaned.replace(/(\d+)개\s*호실/g, '$1개실');
-        cleaned = cleaned.replace(/\(\s*\)/g, '');
-        return cleaned;
-      }).join('\n'));
+      return withOfficeAddressKept(memo, function (shielded) {
+        return tidyTextLines(String(shielded).split('\n').map(function (line) {
+          let cleaned = line;
+          cleaned = cleaned.replace(/\d+~\d+호/g, floorStr || '');
+          cleaned = cleaned.replace(/\d+[·,\+]\d+호/g, floorStr || '');
+          cleaned = cleaned.replace(/[B지]0?\d+호/g, floorStr || '반지하');
+          cleaned = cleaned.replace(/(\d+층)\s*[A-Za-z0-9\-]+호/g, '$1');
+          if (floorStr) {
+            cleaned = cleaned.replace(/(\d+동)\s*\d+호/g, `$1 ${floorStr}`);
+            cleaned = cleaned.replace(/\b\d+호\b|\s\d+호/g, ` ${floorStr}`);
+            cleaned = cleaned.replace(/\d+호(?!선)/g, floorStr);
+          } else {
+            cleaned = cleaned.replace(/\d+호(?!선)/g, '');
+          }
+          cleaned = cleaned.replace(/(\d+)개\s*호실/g, '$1개실');
+          cleaned = cleaned.replace(/\(\s*\)/g, '');
+          return cleaned;
+        }).join('\n'));
+      });
     }
 
     function sanitizePublicMemo(memo, title, type, floorStr) {
