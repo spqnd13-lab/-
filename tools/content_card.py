@@ -84,7 +84,7 @@ def building(p):
 
 
 def area_pyeong(p):
-    m = re.search(r'전용\s*([\d.]+)\s*평', str(p.get('area') or ''))
+    m = re.search(r'전용[^/,]*?([\d.]+)\s*평', str(p.get('area') or ''))
     return f'{m.group(1)}평' if m else (str(p.get('area') or '').split(',')[0].strip() or '-')
 
 
@@ -115,8 +115,8 @@ def feats(p, limit=4):
     """
     raw = str(p.get('features') or '')
     raw = AD_PRODUCT.sub(' ', raw)
-    raw = re.sub(r'\d+\s*억(\s*[\d,]+)?\s*(만원?)?', ' ', raw)         # 1억 6,500만원
-    raw = re.sub(r'[\d,]+\s*만원?', ' ', raw)                         # 500만 / 6,500만원
+    raw = re.sub(r'\d+\s*억(\s*[\d,]+)?\s*(만\s*원?)?', ' ', raw)         # 1억 6,500만원
+    raw = re.sub(r'[\d,]+\s*만\s*원?', ' ', raw)                         # 500만 / 6,500만원
     raw = re.sub(r'\d[\d,]*\s*/\s*(월\s*)?\d[\d,]*', ' ', raw)        # 3000 / 월 250
     raw = re.sub(r'[^,·]*\d+\s*(㎡|평|타입)[^,·]*', '', raw)           # 면적 문구
     raw = re.sub(r'(?<![가-힣])(매매|월세|전세|보증금|보\s)', ' ', raw)     # 거래 낱말
@@ -150,6 +150,7 @@ def card_html(items):
         yb = year_built(p)
         floor = str(p.get('floor') or '-').split('/')[0].strip() or '-'
         cells = [('전용면적', area_pyeong(p)), ('층', floor),
+                 ('용도', re.sub(r'\s*\(.*?\)', '', str(p.get('roomCount') or '-').split('/')[0]).strip()) if biz else
                  ('방 / 욕실', str(p.get('roomCount') or '-').replace(' / ', '·')),
                  ('연식', yb) if yb else ('관리비', (str(p.get('maintenanceFee')) + '만') if p.get('maintenanceFee') else '-')]
         specs = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in cells)
@@ -198,6 +199,7 @@ def wide_card_html(items):
         floor = str(p.get('floor') or '-').split('/')[0].strip() or '-'
         yb = year_built(p)
         cells = [('전용면적', area_pyeong(p)), ('층', floor),
+                 ('용도', re.sub(r'\s*\(.*?\)', '', str(p.get('roomCount') or '-').split('/')[0]).strip()) if biz else
                  ('방 / 욕실', str(p.get('roomCount') or '-').replace(' / ', '·')),
                  ('연식', yb) if yb else ('관리비', (str(p.get('maintenanceFee')) + '만') if p.get('maintenanceFee') else '-')]
         grid = ''.join(f'<div class="cell"><b>{a}</b><span>{b}</span></div>' for a, b in cells)
