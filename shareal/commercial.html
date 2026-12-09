@@ -786,37 +786,48 @@
       return t;
     }
 
+    // 상세 설명은 줄바꿈(\n)을 그대로 살리고, 줄 안쪽의 군더더기 공백만 정리한다
+    function tidyTextLines(text) {
+      return String(text)
+        .split('\n')
+        .map(function (line) {
+          return line.replace(/[ \t\u00a0]+/g, ' ').replace(/^ +| +$/g, '');
+        })
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .replace(/^\n+|\n+$/g, '');
+    }
+
     function cleanMemoOfUnits(memo, floorStr) {
       if (!memo) return '';
-      let cleaned = memo;
-      cleaned = cleaned.replace(/\d+~\d+호/g, floorStr || '');
-      cleaned = cleaned.replace(/\d+[·,\+]\d+호/g, floorStr || '');
-      cleaned = cleaned.replace(/[B지]0?\d+호/g, floorStr || '반지하');
-      cleaned = cleaned.replace(/(\d+층)\s*[A-Za-z0-9\-]+호/g, '$1');
-      if (floorStr) {
-        cleaned = cleaned.replace(/(\d+동)\s*\d+호/g, `$1 ${floorStr}`);
-        cleaned = cleaned.replace(/\b\d+호\b|\s\d+호/g, ` ${floorStr}`);
-        cleaned = cleaned.replace(/\d+호/g, floorStr);
-      } else {
-        cleaned = cleaned.replace(/\d+호/g, '');
-      }
-      cleaned = cleaned.replace(/(\d+)개\s*호실/g, '$1개실');
-      cleaned = cleaned.replace(/\(\s*\)/g, '');
-      cleaned = cleaned.replace(/\s+/g, ' ').trim();
-      return cleaned;
+      return tidyTextLines(String(memo).split('\n').map(function (line) {
+        let cleaned = line;
+        cleaned = cleaned.replace(/\d+~\d+호/g, floorStr || '');
+        cleaned = cleaned.replace(/\d+[·,\+]\d+호/g, floorStr || '');
+        cleaned = cleaned.replace(/[B지]0?\d+호/g, floorStr || '반지하');
+        cleaned = cleaned.replace(/(\d+층)\s*[A-Za-z0-9\-]+호/g, '$1');
+        if (floorStr) {
+          cleaned = cleaned.replace(/(\d+동)\s*\d+호/g, `$1 ${floorStr}`);
+          cleaned = cleaned.replace(/\b\d+호\b|\s\d+호/g, ` ${floorStr}`);
+          cleaned = cleaned.replace(/\d+호(?!선)/g, floorStr);
+        } else {
+          cleaned = cleaned.replace(/\d+호(?!선)/g, '');
+        }
+        cleaned = cleaned.replace(/(\d+)개\s*호실/g, '$1개실');
+        cleaned = cleaned.replace(/\(\s*\)/g, '');
+        return cleaned;
+      }).join('\n'));
     }
 
     function sanitizePublicMemo(memo, title, type, floorStr) {
       if (!memo) return getDefaultBriefing(title, type);
-      let cleaned = memo
-        .replace(/텐컴즈\s*\d+(\s*\(.*?\))?(\s*\/\s*(중복등록\s*\d+\s*)?(네이버\s*\d+(\s*\(.*?\))?)?)?\.?\s*/g, '')
-        .replace(/네이버\s*매물번호\s*[\d\s\|\.\~기간\-]+/g, '')
-        .replace(/네이버부동산\s*모바일확인V2/g, '')
-        .replace(/스피드로켓\s*(성공|검증|노출중)?/g, '')
-        .replace(/\(매물번호:\s*\d+\)/g, '')
-        .replace(/네이버\s*\d+(\s*\(노출중\))?\.?\s*/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      let cleaned = String(memo)
+        .replace(/텐컴즈[ \t]*\d+([ \t]*\(.*?\))?([ \t]*\/[ \t]*(중복등록[ \t]*\d+[ \t]*)?(네이버[ \t]*\d+([ \t]*\(.*?\))?)?)?\.?/g, '')
+        .replace(/네이버[ \t]*매물번호[ \t]*[\d \t\|\.\~기간\-]+/g, '')
+        .replace(/네이버부동산[ \t]*모바일확인V2/g, '')
+        .replace(/스피드로켓[ \t]*(성공|검증|노출중)?/g, '')
+        .replace(/\(매물번호:[ \t]*\d+\)/g, '')
+        .replace(/네이버[ \t]*\d+([ \t]*\(노출중\))?\.?/g, '');
       cleaned = cleanMemoOfUnits(cleaned, floorStr);
       if (!cleaned || cleaned.length < 5 || cleaned.startsWith('기간')) {
         return getDefaultBriefing(title, type);
