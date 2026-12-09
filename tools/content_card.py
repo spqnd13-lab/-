@@ -157,6 +157,8 @@ def card_html(items):
         fs = feats(p)
         chips = ''.join(f'<li>{f}</li>' for f in fs)
         amt = 'amt sm' if len(price) > 12 else 'amt'
+        # 매물장에 '부가세 별도'가 적힌 월세는 가격 옆에 표시 (대표님 12-09)
+        vat = '<span class="vat">부가세 별도</span>' if trade == '월세' and re.search(r'부가세\s*별도', str(p.get('features') or '') + str(p.get('publicMemo') or '')) else ''
         visit_label = '현장 보러 가기' if (biz or str(p.get('type') or '') in ('사무실', '근린생활시설', '사옥·통건물')) else '집 보러 가기'
         feat_label = '이 물건의 특징' if biz or str(p.get('type') or '') in ('사무실', '근린생활시설', '사옥·통건물', '분양권') else '이 집의 특징'
         body.append(f"""
@@ -170,7 +172,7 @@ def card_html(items):
     <span class="tag">{region(p)} · {p.get("type","")}</span>
     <h1 class="bld">{building(p)}</h1>
     <p class="loc">{region(p)} · {floor} · 전용 {area_pyeong(p)}</p>
-    <div class="price"><span class="kind">{trade}</span><span class="{amt}">{price}</span></div>
+    <div class="price"><span class="kind">{trade}</span><span class="{amt}">{price}</span>{vat}</div>
     <div class="specs">{specs}</div>
     {('<div class="feat"><h3>' + feat_label + '</h3><ul>' + chips + '</ul></div>') if fs else '<p class="ask">내부 상태 · 입주 가능일은 전화로 안내해 드립니다.</p>'}
   </div>

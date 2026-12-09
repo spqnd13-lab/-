@@ -45,6 +45,7 @@ body{font-family:'Spoqa',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans
 .card.biz .price .kind{color:var(--biz)}
 .price .amt{font-size:108px;font-weight:700;color:var(--ink);letter-spacing:-.055em;line-height:1}
 .price .amt.sm{font-size:74px}
+.price .vat{font-size:28px;font-weight:700;color:var(--muted,#6b7280);padding-bottom:18px;white-space:nowrap}
 
 /* 제원 — 홈페이지 상세표 느낌의 가는 선 4칸 */
 .specs{margin-top:44px;border:1px solid var(--line);border-radius:22px;background:#fcfbfa;
