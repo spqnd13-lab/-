@@ -29,6 +29,7 @@
   <script src="vendor/lucide.min.js"></script>
   <script src="js/inquiry-result.js"></script>
   <script src="js/match.js"></script>
+  <script src="js/title-mask.js"></script>
   <script src="js/lead-submit.js"></script>
   <style>
     body {
@@ -38,35 +39,6 @@
       background: radial-gradient(circle at 50% 5%, #fff5f5 0%, #f8fafc 100%);
     }
   </style>
-<style>
-/* 첫 화면 매물 찾기 — 도면·격자 느낌의 흰 패널. 목록 페이지의 기존 필터로 넘깁니다. */
-.finder{margin-top:26px;background:#fff;border:1px solid #d8dee7;border-radius:8px;padding:18px 18px 16px}
-.finder-q{margin:0 0 14px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:#16202e}
-.finder-row{display:grid;grid-template-columns:1.15fr .85fr 1fr auto;gap:10px;align-items:end}
-.finder-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.finder-field label{font-size:12px;font-weight:700;color:#5d6b7d}
-.finder-field select{appearance:none;width:100%;height:46px;padding:0 32px 0 12px;border:1px solid #c9d2de;border-radius:6px;
- background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235d6b7d' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
- font-size:15px;font-weight:600;color:#16202e;cursor:pointer}
-.finder-field select:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
-.finder-go{height:46px;padding:0 22px;border:0;border-radius:6px;background:#16202e;color:#fff;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
-.finder-go:hover{background:#AF1C2A}
-.finder-go:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
-.finder-count{margin:13px 0 0;font-size:14px;font-weight:600;color:#5d6b7d;font-variant-numeric:tabular-nums}
-.finder-count b{color:#AF1C2A;font-size:17px;font-weight:800}
-.finder-count.biz b{color:#1D4ED8}
-.finder-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:13px;border-top:1px solid #eceff4}
-.finder-chips button{border:1px solid #d8dee7;background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:#3d4b5c;cursor:pointer;font-variant-numeric:tabular-nums}
-.finder-chips button:hover{border-color:#16202e;color:#16202e}
-.finder-chips button:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
-@media(max-width:720px){
- .finder{padding:15px 14px 14px}
- .finder-row{grid-template-columns:1fr 1fr;gap:9px}
- .finder-field:first-child{grid-column:1/-1}
- .finder-go{grid-column:1/-1;height:50px;margin-top:3px}
-}
-@media(prefers-reduced-motion:reduce){.finder *{transition:none!important}}
-</style>
 </head>
 <body class="hb bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -79,7 +51,7 @@
 
       <nav class="hidden md:flex items-center gap-8" aria-label="주요 메뉴">
         <a href="housing.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900 after:bg-transparent after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full">주택 · 인천홈</a>
-        <a href="commercial.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900 after:bg-transparent after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full">상가·수익형 · 인천비즈</a>
+        <a href="biz.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900 after:bg-transparent after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full">상가·수익형 · 인천비즈</a>
         <a href="services.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">입주 서비스</a>
         <a href="floorplan.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">3D 도면</a>
         <a href="explore.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">건물로 찾기</a>
@@ -102,7 +74,7 @@
     <!-- 모바일 메뉴 -->
     <nav class="md:hidden grid grid-cols-4 gap-1.5 px-4 pb-3" aria-label="주요 메뉴">
       <a href="housing.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">주택</a>
-      <a href="commercial.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">상가</a>
+      <a href="biz.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">상가</a>
       <a href="services.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">입주 서비스</a>
       <a href="floorplan.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">3D 도면</a>
       <a href="explore.html" class="h-9 inline-flex items-center justify-center rounded-full text-[13px] font-bold bg-white text-gray-700 border border-stone-200">건물로 찾기</a>
@@ -222,7 +194,7 @@
           </ul>
         </a>
 
-        <a href="commercial.html" class="group relative overflow-hidden bg-[#1D4ED8] text-white rounded-3xl p-6 sm:p-8 hover:-translate-y-1 shadow-md hover:shadow-lg transition-all flex flex-col card-glow">
+        <a href="biz.html" class="group relative overflow-hidden bg-[#1D4ED8] text-white rounded-3xl p-6 sm:p-8 hover:-translate-y-1 shadow-md hover:shadow-lg transition-all flex flex-col card-glow">
           <div class="flex items-center justify-between">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white/90">
               <span class="w-1.5 h-1.5 rounded-full bg-white"></span> 상가·수익형 매물관
@@ -328,7 +300,7 @@
   <!-- ======================================================== -->
   <div id="clientInquiryModal" class="fixed inset-0 bg-slate-900/60 z-50 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in duration-200">
-      
+
       <!-- 모달 헤더 -->
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center space-x-2.5">
@@ -347,7 +319,7 @@
 
       <!-- 접수 폼 -->
       <form id="clientInquiryForm" onsubmit="handleClientInquirySubmit(event)" class="p-6 space-y-4">
-        
+
         <!-- 내놓기 vs 구하기 선택 탭 -->
         <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
           <button type="button" onclick="selectInquiryType('SELL')" id="inquiryTabSell" class="py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-2xs transition-all">
@@ -466,7 +438,7 @@
       <div class="flex items-center space-x-3 text-xs">
         <a class='hover:text-white transition-colors' href='housing.html'>주택 매물 (인천홈)</a>
         <span class="text-slate-700">|</span>
-        <a class='hover:text-white transition-colors' href='commercial.html'>상가·수익형 (인천비즈)</a>
+        <a class='hover:text-white transition-colors' href='biz.html'>상가·수익형 (인천비즈)</a>
         <span class="text-slate-700">|</span>
         <a class='hover:text-white transition-colors' href='services.html'>입주 서비스</a>
         <span class="text-slate-700">|</span>
@@ -571,87 +543,6 @@
       // 휴대폰은 문자 앱을 열고, PC는 내용 복사·번호 안내를 보여 줌 (js/inquiry-result.js)
       showInquiryResult(text, uri);
     }
-
-    // 손님에게는 호수를 감추고 층만 보여 줌 (주택·상가 페이지와 같은 규칙)
-    function extractPropertyFloor(p) {
-      if (!p) return '';
-      const floorRaw = (p.floor || '').trim();
-      const mFloor = floorRaw.match(/([B지하\d]+층|반지하|옥탑)/);
-      if (mFloor) {
-        return mFloor[1] === '반지하' ? '반지하' : mFloor[1];
-      }
-      const title = p.title || '';
-      const dongHo = p.dongHo || '';
-      if (/(?:B\d+호|지0\d+호|반지하)/.test(title + ' ' + dongHo)) {
-        return '반지하';
-      }
-      const mHoNum = (title + ' ' + dongHo).match(/(\d+)호/);
-      if (mHoNum) {
-        const num = parseInt(mHoNum[1], 10);
-        if (num >= 100) {
-          return Math.floor(num / 100) + '층';
-        } else {
-          return num + '층';
-        }
-      }
-      return '';
-    }
-
-    function getPropertyDisplayTitle(p) {
-      if (!p) return '';
-      let title = (p.title || '').trim();
-      const floorStr = extractPropertyFloor(p);
-
-      // 송도동 지번 표기 매물은 주소에서 단지명 추출
-      if (/^송도동\s*(일반상가|단지내상가|오피스텔|아파트)/.test(title)) {
-        const match = (p.address || '').match(/\(([^)]+)\)/);
-        if (match && match[1]) {
-          const building = match[1].split(',')[0].trim();
-          const mDong = (p.dongHo || '').match(/(\d+동|[A-Za-z]+동)/);
-          const dong = mDong ? (mDong[1] + ' ') : '';
-          return `${building} ${dong}${floorStr}`.trim();
-        }
-      }
-
-      let t = title;
-      // 1. 호실 범위: (2517~2519호) -> 25층
-      t = t.replace(/\d+~\d+호/g, floorStr || '');
-      // 2. 다중 호실: 201·202호, 201, 202호, 201+202호
-      t = t.replace(/\d+[·,\+]\d+호\s*/g, '');
-      // 3. 이미 층수와 호수가 함께 있는 경우: '1층 126호' -> '1층', '2층 204호' -> '2층'
-      t = t.replace(/(\d+층)\s*[A-Za-z0-9\-]+호\s*/g, '$1 ');
-      // 4. '지하층 A-B03호' -> '지하1층'
-      t = t.replace(/지하층\s*[A-Za-z0-9\-]+호\s*/g, '지하1층 ');
-      // 5. '301동 B-207호' -> '301동 B동 2층'
-      t = t.replace(/B-(\d+)호/g, 'B동 $1호');
-      // 6. 반지하 / B01호 / 지02호
-      t = t.replace(/[B지]0?\d+호/g, floorStr || '반지하');
-      // 7. 하이픈 호수: '오피스-2622호' -> '오피스 26층'
-      t = t.replace(/-(\d+)호/g, ' $1층');
-
-      // 8. 일반 \d+호 -> floorStr 치환
-      if (floorStr) {
-        if (t.includes(floorStr)) {
-          t = t.replace(/\s*\d+호/g, '');
-        } else {
-          t = t.replace(/\d+호/g, floorStr);
-        }
-      } else {
-        t = t.replace(/\s*\d+호/g, '');
-      }
-
-      // 9. '3개호실' -> '3개실' 등 호실 단어 정리
-      t = t.replace(/(\d+)개호실/g, '$1개실');
-
-      // 10. 빈 괄호 및 중복 공백 정리
-      t = t.replace(/\(\s*\)/g, '');
-      t = t.replace(/\s+/g, ' ').trim();
-      // 11. 동 번호는 공개하지 않는다 (건물명 + 층까지만)
-      t = t.replace(/(^|\s)(\d{1,3}|[A-Za-z]{1,2}|[가-힣])\s*동(?=\s|$)/g, ' ');
-      t = t.replace(/\s+/g, ' ').trim();
-      return t;
-    }
-
 
     // 매물 찾기: 고른 조건의 진행중 건수를 바로 보여 주고, 목록 페이지의 기존 필터로 넘깁니다.
     const FINDER_CHIPS = [

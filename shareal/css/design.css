@@ -394,3 +394,31 @@ span.shot-note {
   border: 1px solid #e7e5e4; box-shadow: 0 1px 2px rgba(17, 24, 39, .06);
   border-radius: 999px !important; padding: 4px 10px !important; font-weight: 500;
 }
+
+/* 첫 화면 매물 찾기 — 도면·격자 느낌의 흰 패널. 목록 페이지의 기존 필터로 넘깁니다. */
+.finder{margin-top:26px;background:#fff;border:1px solid #d8dee7;border-radius:8px;padding:18px 18px 16px}
+.finder-q{margin:0 0 14px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:#16202e}
+.finder-row{display:grid;grid-template-columns:1.15fr .85fr 1fr auto;gap:10px;align-items:end}
+.finder-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.finder-field label{font-size:12px;font-weight:700;color:#5d6b7d}
+.finder-field select{appearance:none;width:100%;height:46px;padding:0 32px 0 12px;border:1px solid #c9d2de;border-radius:6px;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235d6b7d' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+ font-size:15px;font-weight:600;color:#16202e;cursor:pointer}
+.finder-field select:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+.finder-go{height:46px;padding:0 22px;border:0;border-radius:6px;background:#16202e;color:#fff;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
+.finder-go:hover{background:#AF1C2A}
+.finder-go:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+.finder-count{margin:13px 0 0;font-size:14px;font-weight:600;color:#5d6b7d;font-variant-numeric:tabular-nums}
+.finder-count b{color:#AF1C2A;font-size:17px;font-weight:800}
+.finder-count.biz b{color:#1D4ED8}
+.finder-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:13px;border-top:1px solid #eceff4}
+.finder-chips button{border:1px solid #d8dee7;background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:#3d4b5c;cursor:pointer;font-variant-numeric:tabular-nums}
+.finder-chips button:hover{border-color:#16202e;color:#16202e}
+.finder-chips button:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+@media(max-width:720px){
+ .finder{padding:15px 14px 14px}
+ .finder-row{grid-template-columns:1fr 1fr;gap:9px}
+ .finder-field:first-child{grid-column:1/-1}
+ .finder-go{grid-column:1/-1;height:50px;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.finder *{transition:none!important}}

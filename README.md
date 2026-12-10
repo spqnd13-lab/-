@@ -24,7 +24,8 @@
 
 https://shareal1.netlify.app 을 옮겨 온 사이트입니다. GitHub Pages 주소: https://spqnd13-lab.github.io/-/shareal/
 
-- `index.html` 메인 · `housing.html` 주택(인천홈) · `commercial.html` 상가·수익형(인천비즈)
+- `index.html` 메인(두 관 모두) · `housing.html` 주택 목록(인천홈)
+- `biz.html` 인천비즈 첫 화면(상가·수익형 전용 입구) · `commercial.html` 상가·수익형 목록
 - `ledger.html` 중개사 매물장 (`app.js`, `properties_data.js`)
 - `imjang_*.html` 임장 시트(A4 인쇄용)
 
@@ -48,7 +49,10 @@ https://shareal1.netlify.app 을 옮겨 온 사이트입니다. GitHub Pages 주
 - 매물장을 휴대폰 홈 화면에 추가하면 앱처럼 열립니다 (`manifest.json`).
 - 아이콘(lucide)은 `vendor/`에 넣어 외부 CDN 의존을 줄였습니다. (지도 보기는 삭제함)
 
-HTML이나 `app.js`에서 Tailwind 클래스를 바꿨다면 CSS를 다시 빌드하세요:
+HTML이나 `app.js`에서 Tailwind 클래스를 바꿨다면 CSS를 **반드시** 다시 빌드하세요.
+빌드하지 않으면 새 클래스가 `css/`에 없어 화면에만 적용이 안 됩니다(오류는 안 납니다).
+새 페이지를 만들면 `tw/site.config.cjs` 또는 `tw/ledger.config.cjs`의 목록에 파일 이름부터 추가하세요.
+
 
 ```
 cd shareal

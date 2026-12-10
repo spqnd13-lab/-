@@ -29,6 +29,7 @@
   <script src="vendor/lucide.min.js"></script>
   <script src="js/inquiry-result.js"></script>
   <script src="js/match.js"></script>
+  <script src="js/title-mask.js"></script>
   <script src="js/lead-submit.js"></script>
   <script src="data/floorplans.js"></script>
   <script src="js/floorplan.js"></script>
@@ -57,11 +58,12 @@
   <!-- ======================================================== -->
   <header class="sticky top-0 z-40 bg-white border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-      <a href="index.html" class="shrink-0" title="인천홈앤비즈 메인으로"><span class="wordmark"><b>인천홈앤비즈</b><small>송현아부동산</small></span></a>
+      <a href="biz.html" class="shrink-0" title="인천비즈 메인으로"><span class="wordmark"><b>인천비즈</b><small>송현아부동산</small></span></a>
 
       <nav class="hidden md:flex items-center gap-8" aria-label="주요 메뉴">
         <a href="housing.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900 after:bg-transparent after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full">주택 · 인천홈</a>
         <a href="commercial.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-gray-900 after:bg-blue-700 after:absolute after:left-0 after:right-0 after:bottom-0 after:h-0.5 after:rounded-full" aria-current="page">상가·수익형 · 인천비즈</a>
+        <a href="biz.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">인천비즈 홈</a>
         <a href="services.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">입주 서비스</a>
         <a href="floorplan.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">3D 도면</a>
         <a href="explore.html" class="relative h-16 sm:h-[72px] inline-flex items-center text-[15px] font-bold text-stone-500 hover:text-gray-900">건물로 찾기</a>
@@ -95,7 +97,7 @@
   <!-- ======================================================== -->
   <div class="bg-white border-b border-slate-200 md:sticky md:top-[72px] z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      
+
       <!-- 1행: 상업용 매물 종류 탭 (상가, 사무실, 공장/창고, 지산/통건물) & 뷰 스위처 -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div class="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0 custom-scrollbar whitespace-nowrap">
@@ -235,7 +237,7 @@
   <!-- ======================================================== -->
   <div id="propertyDetailModal" class="fixed inset-0 bg-slate-900/60 z-50 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in duration-200">
-      
+
       <!-- 헤더 -->
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center space-x-2">
@@ -711,85 +713,6 @@
         return 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80';
       }
       return 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80';
-    }
-
-    function extractPropertyFloor(p) {
-      if (!p) return '';
-      const floorRaw = (p.floor || '').trim();
-      const mFloor = floorRaw.match(/([B지하\d]+층|반지하|옥탑)/);
-      if (mFloor) {
-        return mFloor[1] === '반지하' ? '반지하' : mFloor[1];
-      }
-      const title = p.title || '';
-      const dongHo = p.dongHo || '';
-      if (/(?:B\d+호|지0\d+호|반지하)/.test(title + ' ' + dongHo)) {
-        return '반지하';
-      }
-      const mHoNum = (title + ' ' + dongHo).match(/(\d+)호/);
-      if (mHoNum) {
-        const num = parseInt(mHoNum[1], 10);
-        if (num >= 100) {
-          return Math.floor(num / 100) + '층';
-        } else {
-          return num + '층';
-        }
-      }
-      return '';
-    }
-
-    function getPropertyDisplayTitle(p) {
-      if (!p) return '';
-      let title = (p.title || '').trim();
-      const floorStr = extractPropertyFloor(p);
-
-      // 송도동 지번 표기 매물은 주소에서 단지명 추출
-      if (/^송도동\s*(일반상가|단지내상가|오피스텔|아파트)/.test(title)) {
-        const match = (p.address || '').match(/\(([^)]+)\)/);
-        if (match && match[1]) {
-          const building = match[1].split(',')[0].trim();
-          const mDong = (p.dongHo || '').match(/(\d+동|[A-Za-z]+동)/);
-          const dong = mDong ? (mDong[1] + ' ') : '';
-          return `${building} ${dong}${floorStr}`.trim();
-        }
-      }
-
-      let t = title;
-      // 1. 호실 범위: (2517~2519호) -> 25층
-      t = t.replace(/\d+~\d+호/g, floorStr || '');
-      // 2. 다중 호실: 201·202호, 201, 202호, 201+202호
-      t = t.replace(/\d+[·,\+]\d+호\s*/g, '');
-      // 3. 이미 층수와 호수가 함께 있는 경우: '1층 126호' -> '1층', '2층 204호' -> '2층'
-      t = t.replace(/(\d+층)\s*[A-Za-z0-9\-]+호\s*/g, '$1 ');
-      // 4. '지하층 A-B03호' -> '지하1층'
-      t = t.replace(/지하층\s*[A-Za-z0-9\-]+호\s*/g, '지하1층 ');
-      // 5. '301동 B-207호' -> '301동 B동 2층'
-      t = t.replace(/B-(\d+)호/g, 'B동 $1호');
-      // 6. 반지하 / B01호 / 지02호
-      t = t.replace(/[B지]0?\d+호/g, floorStr || '반지하');
-      // 7. 하이픈 호수: '오피스-2622호' -> '오피스 26층'
-      t = t.replace(/-(\d+)호/g, ' $1층');
-
-      // 8. 일반 \d+호 -> floorStr 치환
-      if (floorStr) {
-        if (t.includes(floorStr)) {
-          t = t.replace(/\s*\d+호/g, '');
-        } else {
-          t = t.replace(/\d+호/g, floorStr);
-        }
-      } else {
-        t = t.replace(/\s*\d+호/g, '');
-      }
-
-      // 9. '3개호실' -> '3개실' 등 호실 단어 정리
-      t = t.replace(/(\d+)개호실/g, '$1개실');
-
-      // 10. 빈 괄호 및 중복 공백 정리
-      t = t.replace(/\(\s*\)/g, '');
-      t = t.replace(/\s+/g, ' ').trim();
-      // 11. 동 번호는 공개하지 않는다 (건물명 + 층까지만)
-      t = t.replace(/(^|\s)(\d{1,3}|[A-Za-z]{1,2}|[가-힣])\s*동(?=\s|$)/g, ' ');
-      t = t.replace(/\s+/g, ' ').trim();
-      return t;
     }
 
     function cleanMemoOfUnits(memo, floorStr) {
