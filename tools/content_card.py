@@ -129,10 +129,55 @@ def feats(p, limit=4):
             x = x.split('(')[0].strip()
         if (1 < len(x) <= 14 and x not in out and x not in DANGLING
                 and not re.search(r'\d{3,}', x)
+                and not re.search(r'만원|천만|^(및|에|이후)\s|^(기존|현재)$|\s원$|\.$', x)
                 and not x.endswith(('약', '포함', '별도', '월'))
                 and not re.fullmatch(r'[\d\s,./-]+', x)):
             out.append(x)
     return out[:limit]
+
+
+def room_lines(p):
+    """표 칸에 넣을 방·용도 글. '/'로 나눈 덩어리를 한 줄씩, 두 줄까지만 쓴다.
+
+    '원룸 (오픈형) / 화장실 1'              -> ['원룸', '화장실 1']
+    '원룸/1.5룸'                             -> ['원룸·1.5룸']
+    '1층 상가(근린생활시설) / 화장실 없음(층 공용 화장실)' -> ['1층 상가', '공용 화장실']
+    '지식산업센터 사무공간 / 룸 1(유리 파티션)'  -> ['사무공간', '룸 1']   (지식산업센터처럼 긴 종류 이름 앞말만 뺀다)
+    """
+    t = str(p.get('roomCount') or '')
+    t = re.sub(r'화장실\s*없음\s*\(\s*층\s*공용[^)]*\)', '공용 화장실', t)
+    t = re.sub(r'\(.*?\)', ' ', t)                                 # 괄호 설명 (안에 '/'가 있어도 먼저 지운다)
+    out = []
+    for part in t.split('/'):
+        part = re.sub(r'\s*[—–]\s.*', ' ', part)                   # '— 덧붙임'
+        part = re.sub(r'\s{2,}', ' ', part).strip()
+        typ = str(p.get('type') or '')
+        if len(typ) >= 5 and part.startswith(typ + ' '):          # '지식산업센터 사무공간'만. '사무실 1실'은 그대로
+            part = part[len(typ):].strip()
+        if part and part not in out:
+            out.append(part)
+    out = out[:2] or ['-']
+    one = '·'.join(out)
+    # 한 줄에 들어가면(한글 5.5자 폭 이하) 두 줄로 나누지 않는다: '원룸·1.5룸', '방2·욕1'
+    return [one] if sum(1 if '가' <= ch <= '힣' else .55 for ch in one) <= 5.5 else out
+
+
+def cell(v):
+    """표 칸 값. 두 줄이거나 5자를 넘으면 글씨를 줄이고, 낱말 중간에서 끊지 않는다."""
+    lines = v if isinstance(v, list) else [str(v)]
+    sm = ' class="sm"' if len(lines) > 1 or max(len(x) for x in lines) > 5 else ''
+    return f'<span{sm}>' + '<br>'.join(lines) + '</span>'
+
+
+def one_row(chips, width=872):
+    """카드 특징 칩은 한 줄만: 칩 폭을 어림해 카드 안쪽 폭을 넘는 뒤쪽 칩은 뺀다(두 줄로 넘쳐 아래 문의 줄을 밀지 않게)."""
+    keep, w = [], 0
+    for x in chips:
+        w += sum(33 if '가' <= ch <= '힣' else 19 for ch in x) + 50 + 13   # 글자 + 안쪽 여백·테두리 + 칩 사이
+        if w > width and keep:
+            break
+        keep.append(x)
+    return keep
 
 
 def region(p):
@@ -150,17 +195,16 @@ def card_html(items):
         yb = year_built(p)
         floor = str(p.get('floor') or '-').split('/')[0].strip() or '-'
         cells = [('전용면적', area_pyeong(p)), ('층', floor),
-                 ('용도', re.sub(r'\s*\(.*?\)', '', str(p.get('roomCount') or '-').split('/')[0]).strip()) if biz else
-                 ('방 / 욕실', str(p.get('roomCount') or '-').replace(' / ', '·')),
+                 ('용도' if biz else '방 / 욕실', room_lines(p)),
                  ('연식', yb) if yb else ('관리비', (str(p.get('maintenanceFee')) + '만') if p.get('maintenanceFee') else '-')]
-        specs = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in cells)
-        fs = feats(p)
+        specs = ''.join(f'<div><b>{a}</b>{cell(b)}</div>' for a, b in cells)
+        fs = one_row(feats(p))
         chips = ''.join(f'<li>{f}</li>' for f in fs)
         amt = 'amt sm' if len(price) > 12 else 'amt'
         # 매물장에 '부가세 별도'가 적힌 월세는 가격 옆에 표시 (대표님 12-09)
         vat = '<span class="vat">부가세 별도</span>' if trade == '월세' and re.search(r'부가세\s*별도', str(p.get('features') or '') + str(p.get('publicMemo') or '')) else ''
-        visit_label = '현장 보러 가기' if (biz or str(p.get('type') or '') in ('사무실', '근린생활시설', '사옥·통건물')) else '집 보러 가기'
-        feat_label = '이 물건의 특징' if biz or str(p.get('type') or '') in ('사무실', '근린생활시설', '사옥·통건물', '분양권') else '이 집의 특징'
+        visit_label = '현장 보러 가기' if (biz or str(p.get('type') or '') in ('사무실', '지식산업센터', '근린생활시설', '사옥·통건물')) else '집 보러 가기'
+        feat_label = '이 물건의 특징' if biz or str(p.get('type') or '') in ('사무실', '지식산업센터', '근린생활시설', '사옥·통건물', '분양권') else '이 집의 특징'
         body.append(f"""
 <section class="card{biz}">
  <div class="sheet">
@@ -201,10 +245,9 @@ def wide_card_html(items):
         floor = str(p.get('floor') or '-').split('/')[0].strip() or '-'
         yb = year_built(p)
         cells = [('전용면적', area_pyeong(p)), ('층', floor),
-                 ('용도', re.sub(r'\s*\(.*?\)', '', str(p.get('roomCount') or '-').split('/')[0]).strip()) if biz else
-                 ('방 / 욕실', str(p.get('roomCount') or '-').replace(' / ', '·')),
+                 ('용도' if biz else '방 / 욕실', room_lines(p)),
                  ('연식', yb) if yb else ('관리비', (str(p.get('maintenanceFee')) + '만') if p.get('maintenanceFee') else '-')]
-        grid = ''.join(f'<div class="cell"><b>{a}</b><span>{b}</span></div>' for a, b in cells)
+        grid = ''.join(f'<div class="cell"><b>{a}</b>{cell(b)}</div>' for a, b in cells)
         chips = ''.join(f'<li>{f}</li>' for f in feats(p, 4))
         amt = 'amt sm' if len(price) > 12 else 'amt'
         body.append(f"""
