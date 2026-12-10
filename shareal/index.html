@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인천홈앤비즈 | 송현아부동산 - 인천 주택 & 상가·수익형 전문 부동산</title>
   <meta name="description" content="인천홈앤비즈 | 송현아부동산공인중개사사무소. 주택 매물(인천홈)과 상가·수익형 매물(인천비즈) 전문 검색 및 온라인 매물 접수">
+  <link rel="canonical" href="https://spqnd13-lab.github.io/-/shareal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="인천홈앤비즈 (송현아부동산)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://spqnd13-lab.github.io/-/shareal/">
+  <meta property="og:title" content="인천홈앤비즈 | 송현아부동산 - 인천 주택 & 상가·수익형 전문 부동산">
+  <meta property="og:description" content="인천홈앤비즈 | 송현아부동산공인중개사사무소. 주택 매물(인천홈)과 상가·수익형 매물(인천비즈) 전문 검색 및 온라인 매물 접수">
+  <meta property="og:image" content="https://spqnd13-lab.github.io/-/shareal/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="인천 송도 건물 전경">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#AF1C2A">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
@@ -16,6 +28,8 @@
   <!-- Lucide Icons -->
   <script src="vendor/lucide.min.js"></script>
   <script src="js/inquiry-result.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/lead-submit.js"></script>
   <style>
     body {
       font-family: 'Spoqa Han Sans Neo', sans-serif;
@@ -24,6 +38,35 @@
       background: radial-gradient(circle at 50% 5%, #fff5f5 0%, #f8fafc 100%);
     }
   </style>
+<style>
+/* 첫 화면 매물 찾기 — 도면·격자 느낌의 흰 패널. 목록 페이지의 기존 필터로 넘깁니다. */
+.finder{margin-top:26px;background:#fff;border:1px solid #d8dee7;border-radius:8px;padding:18px 18px 16px}
+.finder-q{margin:0 0 14px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:#16202e}
+.finder-row{display:grid;grid-template-columns:1.15fr .85fr 1fr auto;gap:10px;align-items:end}
+.finder-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.finder-field label{font-size:12px;font-weight:700;color:#5d6b7d}
+.finder-field select{appearance:none;width:100%;height:46px;padding:0 32px 0 12px;border:1px solid #c9d2de;border-radius:6px;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235d6b7d' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+ font-size:15px;font-weight:600;color:#16202e;cursor:pointer}
+.finder-field select:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+.finder-go{height:46px;padding:0 22px;border:0;border-radius:6px;background:#16202e;color:#fff;font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
+.finder-go:hover{background:#AF1C2A}
+.finder-go:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+.finder-count{margin:13px 0 0;font-size:14px;font-weight:600;color:#5d6b7d;font-variant-numeric:tabular-nums}
+.finder-count b{color:#AF1C2A;font-size:17px;font-weight:800}
+.finder-count.biz b{color:#1D4ED8}
+.finder-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;padding-top:13px;border-top:1px solid #eceff4}
+.finder-chips button{border:1px solid #d8dee7;background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:#3d4b5c;cursor:pointer;font-variant-numeric:tabular-nums}
+.finder-chips button:hover{border-color:#16202e;color:#16202e}
+.finder-chips button:focus-visible{outline:3px solid #AF1C2A;outline-offset:2px}
+@media(max-width:720px){
+ .finder{padding:15px 14px 14px}
+ .finder-row{grid-template-columns:1fr 1fr;gap:9px}
+ .finder-field:first-child{grid-column:1/-1}
+ .finder-go{grid-column:1/-1;height:50px;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.finder *{transition:none!important}}
+</style>
 </head>
 <body class="hb bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
@@ -73,44 +116,88 @@
   <main class="flex-1 w-full hero-wash">
 
     <!-- ① 히어로 -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-20 pb-10 sm:pb-14">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-14 pb-10 sm:pb-14">
       <p class="inline-flex items-center gap-2 text-[13px] font-bold text-gray-800 tracking-tight mb-4 sm:mb-5"><span class="flex gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#D4202F]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8]"></span></span>인천 주택 · 상가 · 수익형 부동산 전문 중개</p>
-      <h1 data-mo="mask" class="text-[34px] leading-[1.18] sm:text-6xl sm:leading-[1.1] font-extrabold text-gray-900 tracking-tighter">
+      <h1 data-mo="mask" class="text-[29px] leading-[1.2] sm:text-5xl sm:leading-[1.12] font-extrabold text-gray-900 tracking-tighter">
         주택은 <span class="text-[#D4202F]">인천홈</span>,<br>
         비즈니스는 <span class="text-[#1D4ED8]">인천비즈</span>
       </h1>
-      <p data-mo="lead" class="mt-5 sm:mt-6 max-w-xl text-[15px] sm:text-lg text-stone-600 leading-relaxed">
-        실입주 주거 매물부터 송도·인천 핵심 상권의 상가와 수익형 부동산까지, 목적에 맞춰 정확하고 안전하게 중개해 드립니다.
+      <p data-mo="lead" class="hidden sm:block mt-5 max-w-xl text-[17px] text-stone-600 leading-relaxed">
+        실입주 주거부터 송도·인천 핵심 상권의 상가·수익형까지, 목적에 맞춰 중개합니다.
       </p>
-      <div data-mo="lead" class="mt-7 sm:mt-9 flex flex-col sm:flex-row gap-2.5">
-        <a href="housing.html" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#D4202F] hover:bg-[#B81B28] text-white text-[15px] font-bold shadow-md">
-          주택 매물 보기 <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-        <a href="commercial.html" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#1D4ED8] hover:bg-[#1A43BF] text-white text-[15px] font-bold shadow-md">
-          상가·수익형 보기 <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-        <a href="tel:032-811-2114" class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full text-gray-700 hover:text-gray-900 text-[15px] font-semibold">
-          <i data-lucide="phone" class="w-4 h-4"></i> 032-811-2114
-        </a>
+
+      <!-- 매물 찾기 -->
+      <div class="finder" data-mo="lead">
+        <h2 class="finder-q">어떤 공간을 찾으세요?</h2>
+        <form id="finderForm" class="finder-row">
+          <div class="finder-field">
+            <label for="finderKind">종류</label>
+            <select id="finderKind">
+              <optgroup label="주택 — 인천홈">
+                <option value="h|ALL">주택 전체</option>
+                <option value="h|아파트">아파트</option>
+                <option value="h|오피스텔">오피스텔</option>
+                <option value="h|빌라/다세대">빌라 · 다세대</option>
+                <option value="h|단독/다가구">단독 · 다가구</option>
+              </optgroup>
+              <optgroup label="상가 · 수익형 — 인천비즈">
+                <option value="c|ALL">상가 · 수익형 전체</option>
+                <option value="c|상가">상가</option>
+                <option value="c|사무실">사무실</option>
+                <option value="c|공장/창고">공장 · 창고</option>
+                <option value="c|통건물">통건물 · 사옥</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="finderTrade">거래</label>
+            <select id="finderTrade">
+              <option value="ALL">전체</option>
+              <option value="매매">매매</option>
+              <option value="전세">전세</option>
+              <option value="월세">월세</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="finderRegion">지역</label>
+            <select id="finderRegion">
+              <option value="ALL">인천 전체</option>
+              <option value="송도동">송도동</option>
+              <option value="연수구">연수구</option>
+              <option value="부평구">부평구</option>
+              <option value="남동구">남동구</option>
+              <option value="미추홀구">미추홀구</option>
+              <option value="서구">서구</option>
+              <option value="계양구">계양구</option>
+            </select>
+          </div>
+          <button type="submit" class="finder-go">매물 보기</button>
+        </form>
+        <p class="finder-count" id="finderCount" aria-live="polite"></p>
+        <div class="finder-chips" id="finderChips" hidden></div>
       </div>
 
-      <!-- 핵심 수치 -->
-      <dl data-mo="lead" class="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-4 border-t border-stone-200">
+      <p data-mo="lead" class="mt-4 text-[15px] text-stone-600">
+        바로 물어보시려면 <a href="tel:032-811-2114" class="font-bold text-gray-900 underline underline-offset-4 tabular-nums">032-811-2114</a> · 매일 09:30–19:30
+      </p>
+
+      <!-- 사무소 정보 (손님이 믿고 전화할 수 있도록 첫 화면에) -->
+      <dl data-mo="lead" class="mt-9 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 border-t border-stone-200">
         <div class="pt-5 pr-4">
-          <dt class="text-xs font-semibold text-stone-500">주택 실매물</dt>
-          <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#D4202F] tabular-nums"><span id="housingCountDisplay" data-mo-count>240+</span><span class="text-base font-bold text-stone-400 ml-0.5">건</span></dd>
-        </div>
-        <div class="pt-5 pr-4">
-          <dt class="text-xs font-semibold text-stone-500">상가·수익형 실매물</dt>
-          <dd class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] tabular-nums"><span id="commercialCountDisplay" data-mo-count>30+</span><span class="text-base font-bold text-stone-400 ml-0.5">건</span></dd>
-        </div>
-        <div class="pt-5 pr-4">
-          <dt class="text-xs font-semibold text-stone-500">상담 시간</dt>
-          <dd class="mt-1 text-lg sm:text-xl font-bold text-gray-900">매일 09:30–19:30</dd>
+          <dt class="text-xs font-semibold text-stone-500">중개사무소 등록번호</dt>
+          <dd class="mt-1 text-[15px] sm:text-base font-bold text-gray-900 tabular-nums">제28185-2024-00070호</dd>
         </div>
         <div class="pt-5 pr-4">
           <dt class="text-xs font-semibold text-stone-500">대표 공인중개사</dt>
-          <dd class="mt-1 text-lg sm:text-xl font-bold text-gray-900">유수정</dd>
+          <dd class="mt-1 text-[15px] sm:text-base font-bold text-gray-900">유수정</dd>
+        </div>
+        <div class="pt-5 pr-4">
+          <dt class="text-xs font-semibold text-stone-500">상담 시간</dt>
+          <dd class="mt-1 text-[15px] sm:text-base font-bold text-gray-900 tabular-nums">매일 09:30–19:30</dd>
+        </div>
+        <div class="pt-5 pr-4">
+          <dt class="text-xs font-semibold text-stone-500">사무소</dt>
+          <dd class="mt-1 text-[15px] sm:text-base font-bold text-gray-900">인천 연수구 송도동</dd>
         </div>
       </dl>
     </section>
@@ -329,6 +416,31 @@
           <textarea id="inquiryMemo" rows="2" placeholder="입주 희망 시기, 구조, 주차 여부 등 필요하신 사항을 편하게 적어주세요." class="w-full text-xs border border-slate-300 rounded-xl p-2.5"></textarea>
         </div>
 
+        <!-- 개인정보 동의 -->
+        <div class="pt-3 border-t border-slate-100">
+          <details class="text-[11px] leading-relaxed text-slate-500 bg-slate-50 rounded-xl p-2.5">
+            <summary class="cursor-pointer font-bold text-slate-700">개인정보 수집·이용 안내 보기</summary>
+            <dl class="mt-2 space-y-1.5">
+              <dt class="font-semibold text-slate-700">수집·이용 주체</dt>
+              <dd>송현아부동산공인중개사사무소</dd>
+              <dt class="font-semibold text-slate-700">수집 항목 및 목적</dt>
+              <dd>성함·호칭, 연락처, 의뢰 내용(분류·소재지·거래 형태·희망 금액·요청 메모) / 요청하신 매물 상담 및 상담 연락</dd>
+              <dt class="font-semibold text-slate-700">접수 및 보관 방법</dt>
+              <dd>사무소 상담 접수 시스템에 저장되며, 권한을 부여받은 소속 중개사만 조회할 수 있습니다. 이어서 열리는 문자 전송은 선택이며, 보내지 않아도 접수는 완료됩니다.</dd>
+              <dt class="font-semibold text-slate-700">처리 위탁</dt>
+              <dd>수탁자 Supabase, Inc. / 위탁 업무: 접수 내용 보관 및 시스템 운영 / 보관 지역: 대한민국(서울)</dd>
+              <dt class="font-semibold text-slate-700">보유 기간</dt>
+              <dd>상담 목적 달성 또는 동의 철회 시 지체 없이 파기합니다. 법령상 보존 의무가 있는 경우 해당 기간에 따릅니다.</dd>
+              <dt class="font-semibold text-slate-700">동의 거부 및 권리 행사</dt>
+              <dd>동의를 거부할 수 있으나 온라인 접수는 제한됩니다. 열람·정정·삭제·동의 철회 문의: 032-811-2114</dd>
+            </dl>
+          </details>
+          <label class="flex items-start gap-2 mt-2.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="inquiryConsent" required class="mt-0.5 w-4 h-4 shrink-0 accent-[#AF1C2A]">
+            <span>[필수] 개인정보 수집·이용 안내를 확인하고 동의합니다.</span>
+          </label>
+        </div>
+
         <!-- 하단 제출 버튼 -->
         <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
           <button type="button" onclick="closeClientInquiryModal()" class="px-4 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">
@@ -391,19 +503,7 @@
   <!-- 매물 데이터베이스 연동 -->
   <script src="properties_data.js?v=173"></script>
   <script>
-    function isHousingProperty(p) {
-      const type = p.type || '';
-      const title = p.title || '';
-      if (type === '오피스텔') return true;
-      if (type.includes('아파트') || type.includes('빌라') || type.includes('다세대') || type.includes('단독') || type.includes('다가구') || type.includes('주택')) {
-        if (p.id === 'P-ES-39') return false;
-        return true;
-      }
-      if (type === '분양권' && (title.includes('아파트') || title.includes('오피스텔') || title.includes('풍무동') || title.includes('1504동'))) {
-        return true;
-      }
-      return false;
-    }
+    function isHousingProperty(p) { return ShareMatch.isHousing(p); } // 정의는 js/match.js
 
     // 모달 제어
     function openClientInquiryModal(defaultMode = 'SELL') {
@@ -464,6 +564,14 @@
         stored.unshift(inquiryData);
         localStorage.setItem('INCHEON_HOME_BIZ_INQUIRIES', JSON.stringify(stored));
       } catch (err) {}
+
+      // 손님이 문자를 보내지 않아도 접수가 남도록 사무소 접수함에 저장합니다.
+      saveLead({
+        source: 'homebiz',
+        kind: inquiryData.type,
+        category, target, trade_type: tradeType, price,
+        client_name: clientName, client_phone: clientPhone, memo
+      });
 
       // 담당 공인중개사(유수정 대표 010-9125-2285) 문자 즉시 전송
       const text = [
@@ -569,6 +677,79 @@
       return t;
     }
 
+
+    // 매물 찾기: 고른 조건의 진행중 건수를 바로 보여 주고, 목록 페이지의 기존 필터로 넘깁니다.
+    const FINDER_CHIPS = [
+      ['h|빌라/다세대', '매매', '부평구', '부평 빌라 매매'],
+      ['h|오피스텔', 'ALL', '송도동', '송도 오피스텔'],
+      ['c|ALL', 'ALL', '송도동', '송도 상가 · 사무실'],
+      ['h|ALL', '월세', 'ALL', '월세 전체']
+    ];
+    function setupFinder(properties) {
+      const form = document.getElementById('finderForm');
+      if (!form) return;
+      const kindEl = document.getElementById('finderKind');
+      const tradeEl = document.getElementById('finderTrade');
+      const regionEl = document.getElementById('finderRegion');
+      const countEl = document.getElementById('finderCount');
+      const chipsEl = document.getElementById('finderChips');
+      const live = (properties || []).filter(p => p && p.status === '진행중');
+
+      const matches = (kind, trade, region) => {
+        const [side, type] = kind.split('|');
+        return live.filter(p => {
+          const rules = side === 'h' ? ShareMatch.housing : ShareMatch.commercial;
+          // 주택도 상가도 아닌 매물(근린생활시설 등)이 있어 뒤집어 쓰지 않습니다.
+          if (!(side === 'h' ? ShareMatch.isHousing(p) : ShareMatch.isCommercial(p))) return false;
+          if (!rules.type(p, type)) return false;
+          if (trade !== 'ALL' && String(p.tradeType || '') !== trade) return false;
+          if (!rules.region(p, region)) return false;
+          return true;
+        }).length;
+      };
+      const target = (kind, trade, region) => {
+        const [side, type] = kind.split('|');
+        const q = new URLSearchParams();
+        if (type !== 'ALL') q.set('type', type);
+        if (trade !== 'ALL') q.set('trade', trade);
+        if (region !== 'ALL') q.set('region', region);
+        const qs = q.toString();
+        return (side === 'h' ? 'housing.html' : 'commercial.html') + (qs ? '?' + qs : '');
+      };
+      const refresh = () => {
+        const kind = kindEl.value, n = matches(kind, tradeEl.value, regionEl.value);
+        countEl.classList.toggle('biz', kind.charAt(0) === 'c');
+        countEl.innerHTML = n
+          ? '지금 거래 가능한 매물 <b>' + n + '</b>건'
+          : '이 조건에는 지금 거래 가능한 매물이 없습니다. 조건을 넓혀 보시거나 전화 주세요.';
+      };
+      [kindEl, tradeEl, regionEl].forEach(el => el.addEventListener('change', refresh));
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        location.href = target(kindEl.value, tradeEl.value, regionEl.value);
+      });
+      refresh();
+
+      // 실제로 매물이 있는 조건만 칩으로 보여 줍니다.
+      const chips = FINDER_CHIPS
+        .map(([kind, trade, region, label]) => ({ kind, trade, region, label, n: matches(kind, trade, region) }))
+        .filter(c => c.n > 0);
+      if (chips.length) {
+        chipsEl.hidden = false;
+        chipsEl.replaceChildren(...chips.map(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = c.label + ' ' + c.n;
+          b.addEventListener('click', () => {
+            kindEl.value = c.kind; tradeEl.value = c.trade; regionEl.value = c.region;
+            refresh();
+            location.href = target(c.kind, c.trade, c.region);
+          });
+          return b;
+        }));
+      }
+    }
+
     // 메인의 '새로 나온 매물': 사진이 있는 진행중 매물 중 최신 6건
     function homeMoney(p) {
       const amt = (n) => { n = Number(n) || 0; const eok = Math.floor(n / 10000), man = n % 10000; return ((eok ? eok + '억' : '') + (man ? ' ' + man.toLocaleString() + '만' : '')).trim() || '0'; };
@@ -577,7 +758,9 @@
     function renderHomeListings(properties) {
       const grid = document.getElementById('homeGridContainer'), section = document.getElementById('homeListings');
       if (!grid || !section) return;
-      const photoOf = (p) => (p.photos || []).map(x => (x && x.url) || x).find(u => typeof u === 'string' && u.indexOf('images/') === 0);
+      // tools/content_card.py가 만든 images/cards/… 는 글씨 카드라 실사진으로 치지 않습니다.
+      const photoOf = (p) => (p.photos || []).map(x => (x && x.url) || x)
+        .find(u => typeof u === 'string' && u.indexOf('images/') === 0 && u.indexOf('images/cards/') !== 0);
       const picked = (properties || [])
         .filter(p => p && p.status === '진행중' && photoOf(p))
         .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
@@ -629,16 +812,8 @@
       }
 
       renderHomeListings(properties);
+      setupFinder(properties);
 
-      if (properties.length > 0) {
-        const housingCount = properties.filter(p => isHousingProperty(p)).length;
-        const commercialCount = properties.length - housingCount;
-
-        const hEl = document.getElementById('housingCountDisplay');
-        const cEl = document.getElementById('commercialCountDisplay');
-        if (hEl) hEl.textContent = `${housingCount}`;
-        if (cEl) cEl.textContent = `${commercialCount}`;
-      }
     });
   </script>
   <script src="js/motion.js"></script>

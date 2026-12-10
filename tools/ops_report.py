@@ -110,6 +110,15 @@ def parse_date(s):
         return None
 
 
+def real_photo(prop):
+    """tools/content_card.py 가 만든 images/cards/… 는 글씨 카드라 실사진으로 치지 않는다."""
+    for item in prop.get('photos') or []:
+        url = item.get('url') if isinstance(item, dict) else item
+        if isinstance(url, str) and url.startswith('images/') and not url.startswith('images/cards/'):
+            return True
+    return False
+
+
 def label(prop):
     return f"{prop.get('id')} {prop.get('title') or ''}".strip()
 
@@ -124,7 +133,7 @@ def collect(limit):
     ids = Counter(str(p.get('id')) for p in props)
     dup_ids = sorted(i for i, n in ids.items() if n > 1)
 
-    no_photo = [p for p in live if not p.get('photos')]
+    no_photo = [p for p in live if not real_photo(p)]
     no_memo = [p for p in live if not str(p.get('publicMemo') or '').strip()]
     no_feature = [p for p in live if not str(p.get('features') or '').strip()]
 
@@ -180,7 +189,7 @@ def collect(limit):
             '만기 임박 (일정관리부)': [f'{d}일 뒤 · {label(p)}' if d >= 0 else f'{-d}일 지남 · {label(p)}' for d, p in soon],
             '30일 내 계약·잔금 일정 (계약관리부)': [f'{d}일 뒤 {name} · {label(p)}' for d, name, p in upcoming],
             '만기일 없는 임대 매물 (일정관리부)': [label(p) for p in no_expiry],
-            '사진 없는 진행중 매물 (관리부)': [label(p) for p in no_photo],
+            '실사진 없는 진행중 매물 (관리부) — 글씨 카드만 있는 매물 포함': [label(p) for p in no_photo],
             '공개 소개글 비어 있음 (관리부)': [label(p) for p in no_memo],
             '특징 비어 있음 (관리부)': [label(p) for p in no_feature],
             '매물번호 중복 — 등록 시 덮어쓸 위험 (등록부)': dup_ids,
@@ -232,7 +241,7 @@ def to_markdown(r, only=None):
             f"- 진행중 거래유형: " + ' · '.join(f'{k} {v}' for k, v in n['trade'].items()),
             f"- 진행중 지역: " + ' · '.join(f'{k} {v}' for k, v in n['gu'].items()),
             f"- 진행중 담당: " + ' · '.join(f'{k} {v}' for k, v in n['staff'].items()),
-            f"- 사진 있는 진행중 매물: {done}/{total}건"]
+            f"- 실사진 있는 진행중 매물: {done}/{total}건 (자동생성 글씨 카드는 사진으로 치지 않음)"]
 
     blocks = [('현아(피클) — 등록·관리·광고·일정·계약·공부·조사', 'hyuna'),
               ('클로드 — 개발·도면·점검·보안·콘텐츠', 'claude')]

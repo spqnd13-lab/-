@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인천비즈 | 상가·사무실·수익형 매물 - 인천홈앤비즈 (송현아부동산)</title>
   <meta name="description" content="인천홈앤비즈 상업·수익형 전문관 '인천비즈'. 송도 및 인천 핵심 상가 점포, 소형/대형 오피스, 공장/창고, 사옥 통임대 및 온라인 매물 접수">
+  <link rel="canonical" href="https://spqnd13-lab.github.io/-/shareal/commercial.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="인천홈앤비즈 (송현아부동산)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://spqnd13-lab.github.io/-/shareal/commercial.html">
+  <meta property="og:title" content="인천비즈 | 상가·사무실·수익형 매물 - 인천홈앤비즈 (송현아부동산)">
+  <meta property="og:description" content="인천홈앤비즈 상업·수익형 전문관 '인천비즈'. 송도 및 인천 핵심 상가 점포, 소형/대형 오피스, 공장/창고, 사옥 통임대 및 온라인 매물 접수">
+  <meta property="og:image" content="https://spqnd13-lab.github.io/-/shareal/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="인천 송도 건물 전경">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1e40af">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
@@ -16,6 +28,8 @@
   <!-- Lucide Icons -->
   <script src="vendor/lucide.min.js"></script>
   <script src="js/inquiry-result.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/lead-submit.js"></script>
   <script src="data/floorplans.js"></script>
   <script src="js/floorplan.js"></script>
   <script src="3d/viewer-data.js"></script>
@@ -391,6 +405,31 @@
           <textarea id="inquiryMemo" rows="2" placeholder="음식점, 카페, 병원, 학원, 사무실 등 업종 및 전용 평수 등 편하게 적어주세요." class="w-full text-xs border border-slate-300 rounded-xl p-2.5"></textarea>
         </div>
 
+        <!-- 개인정보 동의 -->
+        <div class="pt-3 border-t border-slate-100">
+          <details class="text-[11px] leading-relaxed text-slate-500 bg-slate-50 rounded-xl p-2.5">
+            <summary class="cursor-pointer font-bold text-slate-700">개인정보 수집·이용 안내 보기</summary>
+            <dl class="mt-2 space-y-1.5">
+              <dt class="font-semibold text-slate-700">수집·이용 주체</dt>
+              <dd>송현아부동산공인중개사사무소</dd>
+              <dt class="font-semibold text-slate-700">수집 항목 및 목적</dt>
+              <dd>성함·호칭, 연락처, 의뢰 내용(분류·소재지·거래 형태·희망 금액·요청 메모) / 요청하신 매물 상담 및 상담 연락</dd>
+              <dt class="font-semibold text-slate-700">접수 및 보관 방법</dt>
+              <dd>사무소 상담 접수 시스템에 저장되며, 권한을 부여받은 소속 중개사만 조회할 수 있습니다. 이어서 열리는 문자 전송은 선택이며, 보내지 않아도 접수는 완료됩니다.</dd>
+              <dt class="font-semibold text-slate-700">처리 위탁</dt>
+              <dd>수탁자 Supabase, Inc. / 위탁 업무: 접수 내용 보관 및 시스템 운영 / 보관 지역: 대한민국(서울)</dd>
+              <dt class="font-semibold text-slate-700">보유 기간</dt>
+              <dd>상담 목적 달성 또는 동의 철회 시 지체 없이 파기합니다. 법령상 보존 의무가 있는 경우 해당 기간에 따릅니다.</dd>
+              <dt class="font-semibold text-slate-700">동의 거부 및 권리 행사</dt>
+              <dd>동의를 거부할 수 있으나 온라인 접수는 제한됩니다. 열람·정정·삭제·동의 철회 문의: 032-811-2114</dd>
+            </dl>
+          </details>
+          <label class="flex items-start gap-2 mt-2.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="inquiryConsent" required class="mt-0.5 w-4 h-4 shrink-0 accent-[#AF1C2A]">
+            <span>[필수] 개인정보 수집·이용 안내를 확인하고 동의합니다.</span>
+          </label>
+        </div>
+
         <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
           <button type="button" onclick="closeClientInquiryModal()" class="px-4 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">
             취소
@@ -495,6 +534,14 @@
         localStorage.setItem('INCHEON_HOME_BIZ_INQUIRIES', JSON.stringify(stored));
       } catch (err) {}
 
+      // 손님이 문자를 보내지 않아도 접수가 남도록 사무소 접수함에 저장합니다.
+      saveLead({
+        source: 'homebiz',
+        kind: inquiryData.type,
+        category, target, trade_type: tradeType, price,
+        client_name: clientName, client_phone: clientPhone, memo
+      });
+
       // 담당 공인중개사(유수정 대표 010-9125-2285) 문자 즉시 전송
       const text = [
         '[인천홈앤비즈 온라인 매물 접수]',
@@ -519,25 +566,7 @@
       showInquiryResult(text, uri);
     }
     // 카테고리 판별: 상가관은 순수 상가/사무실/공장/통건물만! (오피스텔은 제외)
-    function isCommercialProperty(p) {
-      const type = p.type || '';
-      const title = p.title || '';
-      // 오피스텔은 주택관으로 이동되었으므로 상가관에서 완전 제외
-      if (type === '오피스텔') return false;
-      if (title.includes('오피스텔')) return false;
-
-      // 상가, 사무실, 공장, 창고, 지식산업센터, 근생, 사옥/통건물
-      if (type === '상가' || type === '사무실' || type === '공장' || type === '창고' || type === '지식산업센터' || type === '근생' || type === '상가/사무실' || type === '토지/건물' || type === '사옥·통건물' || type.includes('통건물')) {
-        return true;
-      }
-      // 대형 단독 사옥 통건물 (P-ES-39) 및 청수타워 (P-YSJ-09, P-YSJ-10)
-      if (p.id === 'P-ES-39' || (p.id && p.id.startsWith('P-YSJ-') && type !== '오피스텔' && type !== '빌라/다세대')) return true;
-      
-      // 그 외 상가/근생 키워드
-      if (title.includes('상가') || title.includes('사무실') || title.includes('근생') || title.includes('타워') || title.includes('센터')) return true;
-
-      return false;
-    }
+    function isCommercialProperty(p) { return ShareMatch.isCommercial(p); } // 정의는 js/match.js
 
     let allCommercialProperties = [];
     let currentFilteredCommercial = [];
@@ -902,26 +931,13 @@
 
       currentFilteredCommercial = allCommercialProperties.filter(p => {
         // 1. 타입 필터
-        if (selectedTypeFilter !== 'ALL') {
-          if (selectedTypeFilter === '상가' && !p.type.includes('상가') && !p.title.includes('상가')) return false;
-          if (selectedTypeFilter === '사무실' && !p.type.includes('사무실') && !p.title.includes('사무실')) return false;
-          if (selectedTypeFilter === '공장/창고' && !p.type.includes('공장') && !p.type.includes('창고') && !p.type.includes('지식산업센터')) return false;
-          if (selectedTypeFilter === '통건물' && p.id !== 'P-ES-39' && !p.title.includes('통건물') && p.type !== '사옥·통건물') return false;
-        }
+        if (!ShareMatch.commercial.type(p, selectedTypeFilter)) return false;
 
         // 2. 거래 형태 필터 (클릭형 다중 필터)
         if (selectedTradeFilter !== 'ALL' && p.tradeType !== selectedTradeFilter) return false;
 
         // 3. 지역 필터
-        if (region !== 'ALL') {
-          if (region === '송도동' && p.regionDong !== '송도동' && !(p.title && p.title.includes('송도')) && !(p.address && p.address.includes('송도'))) return false;
-          if (region === '남동구' && p.regionGu !== '남동구' && !(p.address && (p.address.includes('남동구') || p.address.includes('서창') || p.address.includes('구월')))) return false;
-          if (region === '연수구' && ((p.regionGu !== '연수구' && !(p.address && p.address.includes('연수구'))) || p.regionDong === '송도동' || (p.title && p.title.includes('송도')))) return false;
-          if (region === '부평구' && p.regionGu !== '부평구' && !(p.address && p.address.includes('부평'))) return false;
-          if (region === '미추홀구' && p.regionGu !== '미추홀구' && !(p.address && p.address.includes('미추홀'))) return false;
-          if (region === '서구' && p.regionGu !== '서구' && !(p.address && (p.address.includes('서구') || p.address.includes('청라')))) return false;
-          if (region === '그외' && (p.regionCity === '인천시' || p.regionCity === '인천')) return false;
-        }
+        if (!ShareMatch.commercial.region(p, region)) return false;
 
         // 4. 키워드 검색
         if (keyword) {
