@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인천홈 | 주택·오피스텔 매물 - 인천홈앤비즈 (송현아부동산)</title>
   <meta name="description" content="인천홈앤비즈 주택 전문관 '인천홈'. 아파트, 빌라, 오피스텔, 다가구 매매 및 전월세 실매물 검색 및 온라인 매물 접수">
+  <link rel="canonical" href="https://spqnd13-lab.github.io/-/shareal/housing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="인천홈앤비즈 (송현아부동산)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://spqnd13-lab.github.io/-/shareal/housing.html">
+  <meta property="og:title" content="인천홈 | 주택·오피스텔 매물 - 인천홈앤비즈 (송현아부동산)">
+  <meta property="og:description" content="인천홈앤비즈 주택 전문관 '인천홈'. 아파트, 빌라, 오피스텔, 다가구 매매 및 전월세 실매물 검색 및 온라인 매물 접수">
+  <meta property="og:image" content="https://spqnd13-lab.github.io/-/shareal/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="인천 송도 건물 전경">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#AF1C2A">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.svg">
@@ -16,6 +28,8 @@
   <!-- Lucide Icons -->
   <script src="vendor/lucide.min.js"></script>
   <script src="js/inquiry-result.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/lead-submit.js"></script>
   <script src="data/floorplans.js"></script>
   <script src="js/floorplan.js"></script>
   <script src="3d/viewer-data.js"></script>
@@ -390,6 +404,31 @@
           <textarea id="inquiryMemo" rows="2" placeholder="입주 희망 시기, 구조 등 편하게 적어주세요." class="w-full text-xs border border-slate-300 rounded-xl p-2.5"></textarea>
         </div>
 
+        <!-- 개인정보 동의 -->
+        <div class="pt-3 border-t border-slate-100">
+          <details class="text-[11px] leading-relaxed text-slate-500 bg-slate-50 rounded-xl p-2.5">
+            <summary class="cursor-pointer font-bold text-slate-700">개인정보 수집·이용 안내 보기</summary>
+            <dl class="mt-2 space-y-1.5">
+              <dt class="font-semibold text-slate-700">수집·이용 주체</dt>
+              <dd>송현아부동산공인중개사사무소</dd>
+              <dt class="font-semibold text-slate-700">수집 항목 및 목적</dt>
+              <dd>성함·호칭, 연락처, 의뢰 내용(분류·소재지·거래 형태·희망 금액·요청 메모) / 요청하신 매물 상담 및 상담 연락</dd>
+              <dt class="font-semibold text-slate-700">접수 및 보관 방법</dt>
+              <dd>사무소 상담 접수 시스템에 저장되며, 권한을 부여받은 소속 중개사만 조회할 수 있습니다. 이어서 열리는 문자 전송은 선택이며, 보내지 않아도 접수는 완료됩니다.</dd>
+              <dt class="font-semibold text-slate-700">처리 위탁</dt>
+              <dd>수탁자 Supabase, Inc. / 위탁 업무: 접수 내용 보관 및 시스템 운영 / 보관 지역: 대한민국(서울)</dd>
+              <dt class="font-semibold text-slate-700">보유 기간</dt>
+              <dd>상담 목적 달성 또는 동의 철회 시 지체 없이 파기합니다. 법령상 보존 의무가 있는 경우 해당 기간에 따릅니다.</dd>
+              <dt class="font-semibold text-slate-700">동의 거부 및 권리 행사</dt>
+              <dd>동의를 거부할 수 있으나 온라인 접수는 제한됩니다. 열람·정정·삭제·동의 철회 문의: 032-811-2114</dd>
+            </dl>
+          </details>
+          <label class="flex items-start gap-2 mt-2.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="inquiryConsent" required class="mt-0.5 w-4 h-4 shrink-0 accent-[#AF1C2A]">
+            <span>[필수] 개인정보 수집·이용 안내를 확인하고 동의합니다.</span>
+          </label>
+        </div>
+
         <div class="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
           <button type="button" onclick="closeClientInquiryModal()" class="px-4 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">
             취소
@@ -471,6 +510,14 @@
         localStorage.setItem('INCHEON_HOME_BIZ_INQUIRIES', JSON.stringify(stored));
       } catch (err) {}
 
+      // 손님이 문자를 보내지 않아도 접수가 남도록 사무소 접수함에 저장합니다.
+      saveLead({
+        source: 'homebiz',
+        kind: inquiryData.type,
+        category, target, trade_type: tradeType, price,
+        client_name: clientName, client_phone: clientPhone, memo
+      });
+
       // 담당 공인중개사(유수정 대표 010-9125-2285) 문자 즉시 전송
       const text = [
         '[인천홈앤비즈 온라인 매물 접수]',
@@ -495,60 +542,11 @@
       showInquiryResult(text, uri);
     }
     // 카테고리 판별: 주택관에는 오피스텔 포함, 상가/사무실은 제외
-    function isHousingProperty(p) {
-      const type = p.type || '';
-      const title = p.title || '';
-      if (type === '오피스텔') return true;
-      if (type.includes('아파트') || type.includes('빌라') || type.includes('다세대') || type.includes('단독') || type.includes('다가구') || type.includes('주택')) {
-        if (p.id === 'P-ES-39') return false; // 상업용 대형 단독 통건물 제외
-        return true;
-      }
-      if (type === '분양권' && (title.includes('아파트') || title.includes('오피스텔') || title.includes('풍무동') || title.includes('1504동'))) {
-        return true;
-      }
-      return false;
-    }
+    function isHousingProperty(p) { return ShareMatch.isHousing(p); } // 정의는 js/match.js
 
     // 지역 판별 함수 (구 단위 및 송도동 독립 분리)
-    function isMatchRegion(p, region) {
-      if (region === 'ALL') return true;
-      if (region === '송도동') {
-        return p.regionDong === '송도동' || 
-               (p.address && p.address.includes('송도')) || 
-               (p.title && p.title.includes('송도'));
-      }
-      if (region === '연수구') {
-        // 송도동을 제외한 연수구 원도심(연수/동춘/청학/옥련) 매물
-        const isSongdo = p.regionDong === '송도동' || 
-                         (p.address && p.address.includes('송도')) || 
-                         (p.title && p.title.includes('송도'));
-        return (p.regionGu === '연수구' || (p.address && p.address.includes('연수구'))) && !isSongdo;
-      }
-      if (region === '부평구') {
-        return p.regionGu === '부평구' || (p.address && p.address.includes('부평'));
-      }
-      if (region === '미추홀구') {
-        return p.regionGu === '미추홀구' || 
-               (p.address && (p.address.includes('미추홀') || p.address.includes('주안') || p.address.includes('도화') || p.address.includes('숭의') || p.address.includes('용현') || p.address.includes('학익')));
-      }
-      if (region === '서구') {
-        return p.regionGu === '서구' || 
-               (p.address && (p.address.includes('서구') || p.address.includes('청라') || p.address.includes('검단')));
-      }
-      if (region === '남동구') {
-        return p.regionGu === '남동구' || 
-               (p.address && (p.address.includes('남동구') || p.address.includes('구월') || p.address.includes('간석') || p.address.includes('만수') || p.address.includes('논현')));
-      }
-      if (region === '계양구') {
-        return p.regionGu === '계양구' || 
-               (p.address && (p.address.includes('계양') || p.address.includes('계산') || p.address.includes('작전')));
-      }
-      if (region === '부천/기타') {
-        return p.regionCity === '부천시' || p.regionCity === '그외' || p.regionCity === '서울시' || 
-               (p.address && (p.address.includes('부천') || p.address.includes('서울') || p.address.includes('김포') || p.address.includes('시흥')));
-      }
-      return true;
-    }
+    // 규칙은 js/match.js 한 곳에 있습니다 (첫 화면 건수와 어긋나지 않도록).
+    function isMatchRegion(p, region) { return ShareMatch.housing.region(p, region); }
 
     let allHousingProperties = [];
     let currentFilteredHousing = [];
@@ -908,12 +906,7 @@
 
       currentFilteredHousing = allHousingProperties.filter(p => {
         // 1. 매물 종류 필터
-        if (selectedTypeFilter !== 'ALL') {
-          if (selectedTypeFilter === '오피스텔' && p.type !== '오피스텔' && !p.title.includes('오피스텔')) return false;
-          if (selectedTypeFilter === '빌라/다세대' && !p.type.includes('빌라') && !p.type.includes('다세대')) return false;
-          if (selectedTypeFilter === '아파트' && !p.type.includes('아파트')) return false;
-          if (selectedTypeFilter === '단독/다가구' && !p.type.includes('단독') && !p.type.includes('다가구')) return false;
-        }
+        if (!ShareMatch.housing.type(p, selectedTypeFilter)) return false;
 
         // 2. 거래 형태 필터 (클릭형 다중 필터)
         if (selectedTradeFilter !== 'ALL' && p.tradeType !== selectedTradeFilter) return false;
@@ -945,12 +938,7 @@
 
       // 거래유형 배지 카운트 실시간 업데이트 (선택된 매물종류 + 지역 기준)
       const baseForTrade = allHousingProperties.filter(p => {
-        if (selectedTypeFilter !== 'ALL') {
-          if (selectedTypeFilter === '오피스텔' && p.type !== '오피스텔' && !p.title.includes('오피스텔')) return false;
-          if (selectedTypeFilter === '빌라/다세대' && !p.type.includes('빌라') && !p.type.includes('다세대')) return false;
-          if (selectedTypeFilter === '아파트' && !p.type.includes('아파트')) return false;
-          if (selectedTypeFilter === '단독/다가구' && !p.type.includes('단독') && !p.type.includes('다가구')) return false;
-        }
+        if (!ShareMatch.housing.type(p, selectedTypeFilter)) return false;
         if (selectedRegionFilter !== 'ALL' && !isMatchRegion(p, selectedRegionFilter)) return false;
         return true;
       });
@@ -967,12 +955,7 @@
 
       // 지역 배지 카운트 실시간 업데이트 (선택된 매물종류 + 거래유형 기준)
       const baseForRegion = allHousingProperties.filter(p => {
-        if (selectedTypeFilter !== 'ALL') {
-          if (selectedTypeFilter === '오피스텔' && p.type !== '오피스텔' && !p.title.includes('오피스텔')) return false;
-          if (selectedTypeFilter === '빌라/다세대' && !p.type.includes('빌라') && !p.type.includes('다세대')) return false;
-          if (selectedTypeFilter === '아파트' && !p.type.includes('아파트')) return false;
-          if (selectedTypeFilter === '단독/다가구' && !p.type.includes('단독') && !p.type.includes('다가구')) return false;
-        }
+        if (!ShareMatch.housing.type(p, selectedTypeFilter)) return false;
         if (selectedTradeFilter !== 'ALL' && p.tradeType !== selectedTradeFilter) return false;
         return true;
       });

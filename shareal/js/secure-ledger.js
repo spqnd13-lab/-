@@ -42,6 +42,7 @@ function resetSessionView() {
  role=null;
  $('account').textContent='';
  $('editor').hidden=true;
+ $('leads').hidden=true;$('leadsBox').replaceChildren();
  $('adminTools').hidden=true;
  $('setPassword').hidden=true;
  $('newPassword').value='';
@@ -123,7 +124,7 @@ async function refresh(){
  if(version!==sessionVersion||signingOut)return;
  currentUser=error?null:user;
  $('logout').hidden=!currentUser;
- clearPrivate();role=null;$('editor').hidden=true;$('login').hidden=!!currentUser;$('adminTools').hidden=true;
+ clearPrivate();role=null;$('editor').hidden=true;$('login').hidden=!!currentUser;$('adminTools').hidden=true;$('leads').hidden=true;
  $('setPassword').hidden=!(currentUser&&inviteLanding);
  if(!currentUser)return;
  const {data:membership,error:membershipError}=await supabase.from('hb_staff_memberships').select('role,active').eq('user_id',currentUser.id).maybeSingle();
@@ -136,6 +137,7 @@ async function refresh(){
   if(version!==sessionVersion)return;
   $('assignee').replaceChildren(new Option('담당자 지정 안 함',''),...(members||[]).map(m=>new Option(m.user_id,m.user_id)));
  }
+ $('leads').hidden=false;loadLeads();
  status('매물번호를 선택해 비공개 연락처를 조회하세요.');
 }
 $('setPasswordForm').addEventListener('submit',async e=>{
@@ -238,3 +240,63 @@ supabase.auth.onAuthStateChange((event,session)=>{
  }
 });
 await loadPublic();await refresh();
+
+// ── 홈페이지 상담 접수함 ──────────────────────────────────────
+// 손님이 공개 홈페이지에서 보낸 값이므로 textContent로만 그립니다 (HTML 주입 방지).
+const LEAD_STATUS={new:'새 접수',contacted:'연락함',done:'처리 완료',spam:'스팸'};
+const LEAD_SOURCE={arkone:'청라 아크원 푸르지오',homebiz:'인천홈앤비즈'};
+const LEAD_FIELDS=[['kind','구분'],['category','분류'],['target','소재지·희망지역'],['trade_type','거래 형태'],
+ ['price','희망 금액'],['preferred_time','연락 가능 시간'],['memo','요청 메모']];
+let leadsVersion=0;
+function leadPhoneLink(digits){
+ const a=document.createElement('a');
+ a.className='call';a.href='tel:'+digits;
+ a.textContent=digits.replace(/^(01\d)(\d{3,4})(\d{4})$/,'$1-$2-$3');
+ return a;
+}
+function renderLead(lead){
+ const el=document.createElement('div');
+ el.className='lead'+(lead.status==='new'?' new':'');
+ const head=document.createElement('div');head.className='head';
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=LEAD_SOURCE[lead.source]||lead.source;
+ const who=document.createElement('span');who.className='who';who.textContent=lead.client_name;
+ const when=document.createElement('span');when.className='when';
+ when.textContent=new Date(lead.created_at).toLocaleString('ko-KR');
+ head.append(tag,who,when);
+ const dl=document.createElement('dl');
+ const addRow=(label,node)=>{const dt=document.createElement('dt');dt.textContent=label;
+  const dd=document.createElement('dd');dd.append(node);dl.append(dt,dd);};
+ addRow('연락처',leadPhoneLink(lead.client_phone));
+ LEAD_FIELDS.forEach(([key,label])=>{if(lead[key])addRow(label,document.createTextNode(lead[key]));});
+ const act=document.createElement('div');act.className='act';
+ const sel=document.createElement('select');
+ Object.entries(LEAD_STATUS).forEach(([v,t])=>sel.append(new Option(t,v)));
+ sel.value=lead.status;
+ const note=document.createElement('small');
+ sel.addEventListener('change',async()=>{
+  const want=sel.value;sel.disabled=true;note.textContent='저장 중…';
+  const {error}=await supabase.from('hb_leads').update({status:want}).eq('id',lead.id);
+  sel.disabled=false;
+  if(error){sel.value=lead.status;note.textContent='변경하지 못했습니다.';return;}
+  lead.status=want;el.className='lead'+(want==='new'?' new':'');note.textContent='저장했습니다.';
+ });
+ act.append(sel,note);
+ el.append(head,dl,act);
+ return el;
+}
+async function loadLeads(){
+ if(!currentUser||!role||signingOut)return;
+ const version=++leadsVersion,session=sessionVersion;
+ $('leadsCount').textContent='불러오는 중…';
+ let query=supabase.from('hb_leads').select('*').order('created_at',{ascending:false}).limit(100);
+ const filter=$('leadFilter').value;
+ if(filter)query=query.eq('status',filter);
+ const {data,error}=await query;
+ if(version!==leadsVersion||session!==sessionVersion)return;
+ if(error){$('leadsCount').textContent='접수함을 불러오지 못했습니다. 연결 또는 권한을 확인하세요.';
+  $('leadsBox').replaceChildren();return;}
+ $('leadsCount').textContent=data.length?`${data.length}건${data.length===100?' (최근 100건)':''}`:'해당하는 접수가 없습니다.';
+ $('leadsBox').replaceChildren(...data.map(renderLead));
+}
+$('leadsReload').addEventListener('click',loadLeads);
+$('leadFilter').addEventListener('change',loadLeads);
